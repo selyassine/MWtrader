@@ -39,7 +39,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/raw
-          key: football-data-${{ hashFiles('scripts/download_data.py') }}-v1
+          key: football-data-${{ hashFiles('scripts/download_data.py') }}-v2
 
       - name: Téléchargement
         run: |

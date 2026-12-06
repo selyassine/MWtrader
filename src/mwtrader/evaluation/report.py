@@ -48,6 +48,23 @@ def evaluate(preds: pd.DataFrame, bets: pd.DataFrame, equity: pd.DataFrame,
                             "ece_market": ece(mkt[ok], y[ok]),
                             "diebold_mariano": diebold_mariano(ll_m, ll_k)}
 
+    # ---- Par championnat : modèle vs clôture
+    close_all = devig_frame(played[["close_h", "close_d", "close_a"]].to_numpy(), devig_method)
+    by_league = {}
+    for lg in sorted(played["league"].unique()):
+        m = (played["league"] == lg).to_numpy() & np.isfinite(close_all).all(axis=1)
+        if m.sum() < 100:
+            continue
+        ll_m = log_loss_rows(model_p[m], y[m])
+        ll_k = log_loss_rows(close_all[m], y[m])
+        dm = diebold_mariano(ll_m, ll_k)
+        mk = played.loc[m, ["close_h", "close_d", "close_a"]].to_numpy()
+        by_league[lg] = {"n": int(m.sum()), "log_loss_model": float(ll_m.mean()),
+                         "log_loss_market": float(ll_k.mean()), "diff": dm["mean_diff"],
+                         "p_model_better": dm["p_model_better"],
+                         "overround": float(np.mean((1 / mk).sum(axis=1) - 1))}
+    res["by_league"] = by_league
+
     # ---- Paris
     if bets.empty:
         res["betting"] = {"n_bets": 0}
@@ -63,7 +80,11 @@ def evaluate(preds: pd.DataFrame, bets: pd.DataFrame, equity: pd.DataFrame,
             by_market[m] = {**boot, "staked": float(g["stake"].sum()), "profit": float(g["profit"].sum()),
                             "mean_ev_claimed": float(g["ev"].mean()), "hit_rate": float(g["won"].mean()),
                             "p_roi_positive": p}
-        res["betting"] = {"by_market": by_market, "holm": holm(pvals),
+        by_lg_bets = {lg: {"n_bets": len(g), "staked": float(g["stake"].sum()),
+                           "profit": float(g["profit"].sum()),
+                           "roi": float(g["profit"].sum() / g["stake"].sum())}
+                      for lg, g in bets.groupby("league")}
+        res["betting"] = {"by_market": by_market, "by_league": by_lg_bets, "holm": holm(pvals),
                           "max_drawdown": max_drawdown(equity["bankroll"].to_numpy()),
                           "final_bankroll": float(equity["bankroll"].iloc[-1])}
         # CLV sur 1X2 : cote prise vs probabilité équitable de clôture
@@ -160,6 +181,21 @@ def write_summary(results: dict[str, dict], out_dir: str | Path) -> Path:
             f"| {clv_v:+.3f} | {bet.get('final_bankroll', float('nan')):.0f} |")
     text = ("# Comparaison des modèles\n\nÉcart = log-loss modèle − log-loss marché ; négatif = le modèle "
             "fait mieux que le marché.\n\n" + "\n".join(lines) + "\n")
+
+    # Écart par championnat et par modèle (trié du plus favorable au moins favorable)
+    leagues = sorted({lg for r in results.values() for lg in r.get("by_league", {})})
+    if leagues:
+        names = list(results)
+        first = results[names[-1]].get("by_league", {})
+        leagues.sort(key=lambda lg: first.get(lg, {}).get("diff", 9))
+        rows = ["| Championnat | Matchs | Marge bookmaker | " + " | ".join(f"Écart {n}" for n in names)
+                + f" | p ({names[-1]} meilleur) |", "|" + " --- |" * (len(names) + 4)]
+        for lg in leagues:
+            ref = first.get(lg, {})
+            cells = [f"{results[n].get('by_league', {}).get(lg, {}).get('diff', float('nan')):+.4f}" for n in names]
+            rows.append(f"| {lg} | {ref.get('n', 0)} | {ref.get('overround', float('nan')):.1%} | "
+                        + " | ".join(cells) + f" | {ref.get('p_model_better', float('nan')):.3g} |")
+        text += "\n## Par championnat (modèle vs clôture)\n\n" + "\n".join(rows) + "\n"
     (out / "summary.json").write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
     path = out / "summary.md"
     path.write_text(text, encoding="utf-8")
