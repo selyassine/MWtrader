@@ -1,0 +1,88 @@
+"""Ligne de commande MWtrader.
+
+    mwtrader demo                         backtest sur un championnat synthétique
+    mwtrader quality --data-dir data/raw  taux de remplissage des CSV
+    mwtrader backtest --data-dir data/raw --start 2022-07-01 --end 2024-06-30
+    mwtrader predict --data-dir data/raw --league E0 --home Arsenal --away Chelsea
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+
+import pandas as pd
+
+from mwtrader.backtest.walk_forward import BacktestConfig, predict_walk_forward, simulate_bets
+from mwtrader.data.loader import load_dir, quality_report
+from mwtrader.evaluation.report import evaluate, verdict, write_report
+from mwtrader.models.dixon_coles import DixonColes
+
+
+def _run(df: pd.DataFrame, start: str, end: str | None, out: str, cfg: BacktestConfig) -> None:
+    print(f"Prédictions walk-forward de {start} à {end or 'la fin'}…")
+    preds = predict_walk_forward(df, start, end, cfg)
+    print(f"  {len(preds)} matchs prédits. Simulation des mises…")
+    bets, equity = simulate_bets(preds, cfg)
+    res = evaluate(preds, bets, equity)
+    path = write_report(res, bets, equity, out)
+    print(f"  {len(bets)} paris simulés. Capital final : {equity['bankroll'].iloc[-1]:.2f}")
+    print(f"Verdict : {verdict(res)}")
+    print(f"Rapport : {path}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="mwtrader", description="MWtrader Alpha — moteur quantitatif football")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    d = sub.add_parser("demo", help="Backtest sur données synthétiques")
+    d.add_argument("--out", default="reports/demo")
+    d.add_argument("--seed", type=int, default=0)
+    d.add_argument("--market-noise", type=float, default=0.06,
+                   help="Bruit des cotes de décision synthétiques (plus haut = marché moins efficient)")
+
+    q = sub.add_parser("quality", help="Contrôle des CSV football-data")
+    q.add_argument("--data-dir", default="data/raw")
+
+    b = sub.add_parser("backtest", help="Backtest walk-forward sur données réelles")
+    b.add_argument("--data-dir", default="data/raw")
+    b.add_argument("--leagues", nargs="*", default=None, help="ex. E0 SP1 I1 D1 F1")
+    b.add_argument("--start", required=True)
+    b.add_argument("--end", default=None)
+    b.add_argument("--out", default="reports/backtest")
+    b.add_argument("--bankroll", type=float, default=1000.0)
+    b.add_argument("--no-rho", action="store_true", help="Poisson indépendant (référence)")
+
+    p = sub.add_parser("predict", help="Probabilités pour un match à venir")
+    p.add_argument("--data-dir", default="data/raw")
+    p.add_argument("--league", required=True)
+    p.add_argument("--home", required=True)
+    p.add_argument("--away", required=True)
+
+    a = ap.parse_args(argv)
+
+    if a.cmd == "demo":
+        from mwtrader.data.synthetic import make_league
+        df = make_league(seed=a.seed, decision_noise=a.market_noise)
+        start = df["date"].min() + pd.Timedelta(days=2 * 365)
+        _run(df, str(start.date()), None, a.out, BacktestConfig())
+    elif a.cmd == "quality":
+        print(quality_report(load_dir(a.data_dir)).to_string())
+    elif a.cmd == "backtest":
+        df = load_dir(a.data_dir, a.leagues)
+        cfg = BacktestConfig(initial_bankroll=a.bankroll, fit_rho=not a.no_rho)
+        _run(df, a.start, a.end, a.out, cfg)
+    elif a.cmd == "predict":
+        df = load_dir(a.data_dir, [a.league])
+        ref = df["date"].max() + pd.Timedelta(days=1)
+        train = df[df["date"] >= ref - pd.Timedelta(days=3 * 365)]
+        pred = DixonColes().fit(train, ref_date=ref).predict(a.home, a.away)
+        if pred is None:
+            print("Équipe inconnue dans l'historique (vérifier l'orthographe du CSV).", file=sys.stderr)
+            return 1
+        for k, v in pred.items():
+            print(f"{k:10s} {v:6.3f}   cote équitable {1 / v:6.2f}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

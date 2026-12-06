@@ -1,0 +1,135 @@
+"""Évaluation complète d'un backtest et rapport HTML."""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+
+from mwtrader.evaluation.metrics import (
+    block_bootstrap_roi,
+    brier_rows,
+    diebold_mariano,
+    ece,
+    holm,
+    log_loss_rows,
+    max_drawdown,
+    reliability_table,
+)
+from mwtrader.market.devig import devig_frame
+from mwtrader.market.ev import clv
+
+
+def evaluate(preds: pd.DataFrame, bets: pd.DataFrame, equity: pd.DataFrame,
+             devig_method: str = "shin") -> dict:
+    played = preds.dropna(subset=["fthg", "ftag"])
+    res: dict = {"n_matches": len(played)}
+
+    # ---- 1X2 : modèle vs marché (décision et clôture)
+    y = np.select([played["fthg"] > played["ftag"], played["fthg"] == played["ftag"]], [0, 1], 2)
+    model_p = played[["p_home", "p_draw", "p_away"]].to_numpy()
+    res["model_1x2"] = {"log_loss": float(log_loss_rows(model_p, y).mean()),
+                        "brier": float(brier_rows(model_p, y).mean()),
+                        "ece": ece(model_p, y)}
+    for ref in ("dec", "close"):
+        mkt = devig_frame(played[[f"{ref}_h", f"{ref}_d", f"{ref}_a"]].to_numpy(), devig_method)
+        ok = np.isfinite(mkt).all(axis=1)
+        if ok.sum() < 30:
+            res[f"vs_{ref}"] = {"n": int(ok.sum()), "note": "trop peu de cotes"}
+            continue
+        ll_m = log_loss_rows(model_p[ok], y[ok])
+        ll_k = log_loss_rows(mkt[ok], y[ok])
+        res[f"vs_{ref}"] = {"n": int(ok.sum()),
+                            "log_loss_model": float(ll_m.mean()), "log_loss_market": float(ll_k.mean()),
+                            "brier_market": float(brier_rows(mkt[ok], y[ok]).mean()),
+                            "ece_market": ece(mkt[ok], y[ok]),
+                            "diebold_mariano": diebold_mariano(ll_m, ll_k)}
+
+    # ---- Paris
+    if bets.empty:
+        res["betting"] = {"n_bets": 0}
+    else:
+        by_market, pvals = {}, {}
+        for m, g in bets.groupby("market"):
+            boot = block_bootstrap_roi(g["stake"], g["profit"], g["date"].astype("int64"))
+            # p-valeur unilatérale approximative du ROI > 0 (par pari, mises inégales ignorées)
+            r = g["profit"] / g["stake"]
+            se = r.std(ddof=1) / np.sqrt(len(r)) if len(r) > 1 else np.inf
+            p = float(norm.sf(r.mean() / se)) if np.isfinite(se) and se > 0 else 1.0
+            pvals[m] = p
+            by_market[m] = {**boot, "staked": float(g["stake"].sum()), "profit": float(g["profit"].sum()),
+                            "mean_ev_claimed": float(g["ev"].mean()), "hit_rate": float(g["won"].mean()),
+                            "p_roi_positive": p}
+        res["betting"] = {"by_market": by_market, "holm": holm(pvals),
+                          "max_drawdown": max_drawdown(equity["bankroll"].to_numpy()),
+                          "final_bankroll": float(equity["bankroll"].iloc[-1])}
+        # CLV sur 1X2 : cote prise vs probabilité équitable de clôture
+        b = bets[bets["market"] == "1x2"].join(preds[["close_h", "close_d", "close_a"]], on="idx")
+        if not b.empty:
+            close = devig_frame(b[["close_h", "close_d", "close_a"]].to_numpy(), devig_method)
+            col = b["outcome"].map({"H": 0, "D": 1, "A": 2}).to_numpy()
+            fair = close[np.arange(len(b)), col]
+            ok = np.isfinite(fair)
+            if ok.any():
+                c = clv(b["odds"].to_numpy()[ok], fair[ok])
+                res["betting"]["clv_1x2"] = {"mean_log_clv": float(c.mean()), "share_positive": float((c > 0).mean()),
+                                             "n": int(ok.sum())}
+    res["reliability_1x2"] = reliability_table(model_p, y).to_dict(orient="records")
+    return res
+
+
+def verdict(res: dict, alpha: float = 0.05) -> str:
+    vs = res.get("vs_close", {})
+    dm = vs.get("diebold_mariano")
+    if not dm:
+        return "Pas de cotes de clôture : comparaison au marché impossible."
+    if dm["mean_diff"] < 0 and dm["p_model_better"] < alpha:
+        return "Le modèle bat le marché de clôture (log-loss, p < 0,05). Passer au paper trading en direct."
+    return ("Le modèle ne bat pas le marché de clôture. Ne pas engager d'argent réel : "
+            "améliorer le modèle ou tester des marchés moins efficients.")
+
+
+def write_report(res: dict, bets: pd.DataFrame, equity: pd.DataFrame, out_dir: str | Path) -> Path:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "results.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
+    bets.to_csv(out / "bets.csv", index=False)
+    equity.to_csv(out / "equity.csv", index=False)
+
+    def kv_table(d: dict) -> str:
+        rows = "".join(f"<tr><th>{html.escape(str(k))}</th><td>{html.escape(_fmt(v))}</td></tr>"
+                       for k, v in d.items() if not isinstance(v, (dict, list)))
+        return f"<table>{rows}</table>"
+
+    sections = [f"<h1>MWtrader — rapport de backtest</h1><p class='verdict'>{html.escape(verdict(res))}</p>",
+                f"<h2>Modèle 1X2</h2>{kv_table(res['model_1x2'])}"]
+    for ref, label in (("vs_dec", "Comparaison au marché (cotes de décision)"),
+                       ("vs_close", "Comparaison au marché (cotes de clôture)")):
+        if ref in res:
+            d = res[ref]
+            sections.append(f"<h2>{label}</h2>{kv_table(d)}"
+                            + (kv_table(d["diebold_mariano"]) if "diebold_mariano" in d else ""))
+    bet = res.get("betting", {})
+    for m, d in bet.get("by_market", {}).items():
+        sections.append(f"<h2>Paris — {m}</h2>{kv_table(d)}")
+    if "max_drawdown" in bet:
+        sections.append(f"<h2>Portefeuille</h2>{kv_table({k: v for k, v in bet.items() if k != 'by_market'})}")
+        if "clv_1x2" in bet:
+            sections.append(f"<h3>CLV 1X2</h3>{kv_table(bet['clv_1x2'])}")
+    style = ("body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}"
+             "table{border-collapse:collapse;margin:.5rem 0 1.5rem}th,td{border-bottom:1px solid #ddd;"
+             "padding:.3rem .8rem;text-align:left;font-variant-numeric:tabular-nums}th{font-weight:500;color:#555}"
+             ".verdict{padding:.8rem 1rem;background:#f4f4f0;border-left:4px solid #555}")
+    path = out / "report.html"
+    path.write_text(f"<!DOCTYPE html><html lang='fr'><meta charset='utf-8'><title>MWtrader backtest</title>"
+                    f"<style>{style}</style><body>{''.join(sections)}</body></html>", encoding="utf-8")
+    return path
+
+
+def _fmt(v) -> str:
+    if isinstance(v, float):
+        return f"{v:.4f}" if abs(v) < 100 else f"{v:,.2f}"
+    return str(v)
