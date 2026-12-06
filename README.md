@@ -1,0 +1,66 @@
+# MWtrader — Alpha
+
+Moteur quantitatif de prévision football et de gestion du risque. Il estime les probabilités des matchs (modèle de Dixon-Coles), les compare au marché après retrait de la marge, dimensionne les mises avec un Kelly fractionnaire contrôlé par un Risk Engine déterministe, puis simule les paris dans un backtest chronologique.
+
+L'Alpha répond à une seule question : **le modèle bat-il le marché de clôture ?** Les agents, l'interface et l'exécution réelle viennent après.
+
+## Installation
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest -q                          # 36 tests
+```
+
+## Utilisation
+
+```bash
+# 1. Démo sur un championnat synthétique (aucune donnée nécessaire)
+mwtrader demo
+mwtrader demo --market-noise 0.20      # marché de décision moins efficient
+
+# 2. Données réelles
+python scripts/download_data.py        # CSV football-data.co.uk -> data/raw/
+mwtrader quality                       # taux de remplissage des cotes par saison
+
+# 3. Backtest (période de validation)
+mwtrader backtest --start 2022-07-01 --end 2024-06-30 --out reports/validation
+
+# 4. Probabilités pour un match
+mwtrader predict --league E0 --home Arsenal --away Chelsea
+```
+
+Chaque backtest écrit `report.html`, `results.json`, `bets.csv` et `equity.csv` dans le dossier `--out`.
+
+## Structure
+
+```text
+src/mwtrader/
+├── data/          loader.py (football-data), synthetic.py (championnat simulé)
+├── market/        devig.py (Shin, proportionnel, puissance), ev.py (EV, CLV)
+├── models/        dixon_coles.py (gradient analytique), elo.py
+├── risk/          kelly.py (simple et 1X2 simultané), engine.py (Risk Engine)
+├── backtest/      walk_forward.py, ledger.py (registre immuable)
+├── evaluation/    metrics.py (log-loss, Brier, ECE, Diebold-Mariano, bootstrap, Holm), report.py
+├── execution/     base.py (interface + garde-fou argent réel), paper.py
+└── cli.py
+```
+
+## Règles du moteur
+
+- **Pas de fuite d'information** : chaque prédiction n'utilise que les matchs joués avant la date du bloc.
+- **Cote de décision ≠ cote de clôture** : on mise à la cote avant-match ; la clôture sert uniquement à l'évaluation.
+- **Risk Engine** : ¼ Kelly, mise ≤ 1 % du capital, exposition ≤ 2 % par match et ≤ 10 % au total, arrêt à −3 % sur la journée et à −20 % depuis le plus haut, cote ≤ 5, EV ≥ 3 %.
+- **Registre** : le solde est recalculé à partir des écritures ; un pari ne peut pas être réglé deux fois.
+- **Argent réel** : aucun connecteur n'est implémenté. `assert_real_execution_allowed()` bloque tant que `REAL_EXECUTION_ENABLED=false`.
+
+## Protocole
+
+| Période | Saisons | Usage |
+| --- | --- | --- |
+| Entraînement | 2012/13 – 2021/22 | Estimation |
+| Validation | 2022/23 – 2023/24 | Réglages, seuils |
+| Test verrouillé | 2024/25 – 2025/26 | Ouvert une seule fois, code gelé |
+
+Critère de passage : log-loss du modèle inférieur à celui du marché de clôture, test de Diebold-Mariano p < 0,05.

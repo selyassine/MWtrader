@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+
+# données et résultats (régénérables)
+data/raw/*.csv
+reports/*
+!reports/.gitkeep
