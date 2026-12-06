@@ -119,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "live":
         from mwtrader.live.runner import run
         log = run(a.state, a.sports, place_bets=not a.no_bets, min_ev=a.min_ev, mode=a.mode)
+        from mwtrader.live.dashboard import build
+        build(a.state)
         print(json.dumps(log, indent=2, default=str))
         if log["errors"] and not log["sports"] and a.mode == "full":
             return 1

@@ -121,3 +121,11 @@ def test_open_bet_off_whitelist_is_voided(tmp_path, monkeypatch):
     log = run(tmp_path, ["s"], FakeClient([]), now=NOW + timedelta(hours=1))
     bets = pd.read_csv(tmp_path / "bets.csv")
     assert log["bets_voided_off_list"] == 1 and bets.loc[0, "status"] == "void"
+
+
+def test_dashboard_builds(tmp_path):
+    from mwtrader.live.dashboard import build
+    run(tmp_path, ["s"], FakeClient([event("e9", NOW + timedelta(days=1))]), now=NOW)
+    page = build(tmp_path).read_text(encoding="utf-8")
+    assert "MWtrader" in page and "Home FC – Away FC" in page
+    assert (tmp_path / "manifest.json").exists()
