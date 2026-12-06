@@ -29,6 +29,7 @@ class BacktestConfig:
     fit_rho: bool = True
     model: str = "dc"                 # dc, shots, elo, blend
     skip_first_days: int = 0          # pas de pari en début de saison (0 = désactivé)
+    decision_odds: str = "default"    # default (B365 puis moyenne), soft (meilleur bookmaker grand public), max
     initial_bankroll: float = 1000.0
     markets: tuple[str, ...] = ("1x2", "ou25")
     limits: RiskLimits = field(default_factory=RiskLimits)
@@ -90,8 +91,24 @@ def _markets(row: pd.Series, cfg: BacktestConfig) -> list[tuple[str, list[tuple[
     return res
 
 
+DECISION_SOURCES = ("default", "soft", "max")
+
+
+def apply_decision_odds(preds: pd.DataFrame, source: str) -> pd.DataFrame:
+    """Choisit les cotes auxquelles on mise : `soft` = meilleure cote parmi B365, BW, IW, WH, VC."""
+    if source == "default":
+        return preds
+    if source not in DECISION_SOURCES:
+        raise ValueError(f"Source de cotes inconnue : {source}")
+    out = preds.copy()
+    for k in ("h", "d", "a", "o25", "u25"):
+        out[f"dec_{k}"] = out[f"{source}_{k}"]
+    return out
+
+
 def simulate_bets(preds: pd.DataFrame, cfg: BacktestConfig) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Simule les mises jour par jour. Retourne (paris, courbe de capital par jour)."""
+    preds = apply_decision_odds(preds, cfg.decision_odds)
     engine = RiskEngine(cfg.limits)
     ledger = Ledger()
     t0 = preds["date"].min().to_pydatetime()

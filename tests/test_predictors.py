@@ -64,3 +64,17 @@ def test_summary_table(league, tmp_path):
         results[m] = evaluate(preds, bets, eq)
     text = write_summary(results, tmp_path).read_text(encoding="utf-8")
     assert "| dc |" in text and "| elo |" in text
+
+
+def test_pinnacle_value_betting_on_soft_odds(league):
+    from mwtrader.backtest.walk_forward import apply_decision_odds
+    cfg = BacktestConfig(model="pinnacle", min_train_matches=60, decision_odds="soft")
+    start = league["date"].min() + pd.Timedelta(days=365)
+    preds = predict_walk_forward(league, start, None, cfg)
+    assert np.allclose(preds[["p_home", "p_draw", "p_away"]].sum(axis=1), 1.0)
+    swapped = apply_decision_odds(preds, "soft")
+    assert (swapped["dec_h"] == preds["soft_h"]).all()
+    bets, _ = simulate_bets(preds, cfg)
+    assert not bets.empty
+    with pytest.raises(ValueError):
+        apply_decision_odds(preds, "magic")

@@ -44,7 +44,15 @@ def make_league(n_teams: int = 20, n_seasons: int = 4, seed: int = 0, margin: fl
 
             d, c = quote(p1x2, decision_noise), quote(p1x2, closing_noise)
             do, co = quote(pou, decision_noise), quote(pou, closing_noise)
-            rows.append({"date": day, "league": league, "season": f"S{s}", "home": teams[i], "away": teams[j],
+            ps, ou_ps = quote(p1x2, 0.01), quote(pou, 0.01)
+            soft, ou_soft = quote(p1x2, decision_noise), quote(pou, decision_noise)
+            rows.append({
+                         "ps_h": ps[0], "ps_d": ps[1], "ps_a": ps[2], "ps_o25": ou_ps[0], "ps_u25": ou_ps[1],
+                         "soft_h": soft[0], "soft_d": soft[1], "soft_a": soft[2],
+                         "soft_o25": ou_soft[0], "soft_u25": ou_soft[1],
+                         "max_h": max(soft[0], d[0]), "max_d": max(soft[1], d[1]), "max_a": max(soft[2], d[2]),
+                         "max_o25": max(ou_soft[0], do[0]), "max_u25": max(ou_soft[1], do[1]),
+                         "date": day, "league": league, "season": f"S{s}", "home": teams[i], "away": teams[j],
                          "fthg": hg, "ftag": ag,
                          "hst": hg + rng.poisson(2.2 * lam), "ast": ag + rng.poisson(2.2 * mu),
                          "dec_h": d[0], "dec_d": d[1], "dec_a": d[2],

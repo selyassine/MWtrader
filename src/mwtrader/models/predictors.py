@@ -9,7 +9,8 @@ Modèles :
     dc     Dixon-Coles sur les buts
     shots  Dixon-Coles sur des « pseudo-buts » mêlant buts et tirs cadrés (proxy d'xG)
     elo    logit ordonné sur l'écart d'Elo (1X2 uniquement)
-    blend  moyenne géométrique des trois pour le 1X2, moyenne dc/shots pour l'O/U
+    blend     moyenne géométrique des trois pour le 1X2, moyenne dc/shots pour l'O/U
+    pinnacle  cote Pinnacle d'avant-match sans marge (stratégie value betting)
 """
 from __future__ import annotations
 
@@ -121,6 +122,31 @@ class EloPredictor(Predictor):
                 "p_over25": float("nan"), "p_under25": float("nan")}
 
 
+class PinnaclePredictor(Predictor):
+    """Pas de modèle : la probabilité est la cote Pinnacle d'avant-match, marge retirée (Shin).
+
+    Sert à la stratégie « value betting » : parier quand un autre bookmaker paie plus
+    que le prix équitable du bookmaker le plus précis.
+    """
+    name = "pinnacle"
+
+    def prepare(self, lg):
+        from mwtrader.market.devig import devig_frame
+        p1 = devig_frame(lg[["ps_h", "ps_d", "ps_a"]].to_numpy(), "shin")
+        pou = devig_frame(lg[["ps_o25", "ps_u25"]].to_numpy(), "shin")
+        return lg.assign(_ps_home=p1[:, 0], _ps_draw=p1[:, 1], _ps_away=p1[:, 2],
+                         _ps_over=pou[:, 0], _ps_under=pou[:, 1])
+
+    def fit(self, train, ref_date):
+        return self
+
+    def predict(self, row):
+        if not np.isfinite(row["_ps_home"]):
+            return None
+        return {"p_home": row["_ps_home"], "p_draw": row["_ps_draw"], "p_away": row["_ps_away"],
+                "p_over25": row["_ps_over"], "p_under25": row["_ps_under"]}
+
+
 class BlendPredictor(Predictor):
     name = "blend"
 
@@ -157,7 +183,9 @@ def make_predictor(name: str, xi: float = 0.0018, fit_rho: bool = True) -> Predi
         return EloPredictor()
     if name == "blend":
         return BlendPredictor(xi)
+    if name == "pinnacle":
+        return PinnaclePredictor()
     raise ValueError(f"Modèle inconnu : {name}. Choix : dc, shots, elo, blend")
 
 
-MODELS = ("dc", "shots", "elo", "blend")
+MODELS = ("dc", "shots", "elo", "blend", "pinnacle")

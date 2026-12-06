@@ -58,7 +58,20 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          mwtrader compare --start "$START" --end "$END" --out reports/validation 2>&1 | tee reports/validation/run.log
+          mwtrader compare --start "$START" --end "$END" --out reports/validation \
+            --models dc shots elo blend 2>&1 | tee reports/validation/run.log
+
+      - name: Value betting (Pinnacle vs autres bookmakers)
+        shell: bash
+        run: |
+          set -o pipefail
+          for src in soft max; do
+            for ev in 0.02 0.03; do
+              mwtrader compare --start "$START" --end "$END" --models pinnacle \
+                --decision-odds $src --min-ev $ev --out reports/validation/value_${src}_ev${ev} 2>&1 \
+                | tee reports/validation/value_${src}_ev${ev}.log
+            done
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()

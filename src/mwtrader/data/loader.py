@@ -34,6 +34,25 @@ CLOSING_PREF = {
 }
 
 
+# Cotes d'avant-match Pinnacle (référence « sharp ») et des autres bookmakers
+PINNACLE_PREF = {
+    "ps_h": ["PSH"], "ps_d": ["PSD"], "ps_a": ["PSA"],
+    "ps_o25": ["P>2.5"], "ps_u25": ["P<2.5"],
+}
+MAX_PREF = {
+    "max_h": ["MaxH", "BbMxH"], "max_d": ["MaxD", "BbMxD"], "max_a": ["MaxA", "BbMxA"],
+    "max_o25": ["Max>2.5", "BbMx>2.5"], "max_u25": ["Max<2.5", "BbMx<2.5"],
+}
+SOFT_BOOKS = ["B365", "BW", "IW", "WH", "VC"]  # bookmakers grand public nommés
+
+
+def _row_max(raw: pd.DataFrame, cols: list[str]) -> pd.Series:
+    present = [c for c in cols if c in raw.columns]
+    if not present:
+        return pd.Series(np.nan, index=raw.index, dtype=float)
+    return raw[present].apply(pd.to_numeric, errors="coerce").max(axis=1)
+
+
 def _first_available(df: pd.DataFrame, candidates: list[str]) -> pd.Series:
     out = pd.Series(np.nan, index=df.index, dtype=float)
     for col in candidates:
@@ -76,8 +95,12 @@ def load_csv(path: str | Path, season: str | None = None, league: str | None = N
     })
     for out_col, src in {"hs": "HS", "as_": "AS", "hst": "HST", "ast": "AST"}.items():
         df[out_col] = pd.to_numeric(raw[src], errors="coerce") if src in raw.columns else np.nan
-    for out_col, cands in {**DECISION_PREF, **CLOSING_PREF}.items():
+    for out_col, cands in {**DECISION_PREF, **CLOSING_PREF, **PINNACLE_PREF, **MAX_PREF}.items():
         df[out_col] = _first_available(raw, cands)
+    for side in ("H", "D", "A"):
+        df[f"soft_{side.lower()}"] = _row_max(raw, [f"{b}{side}" for b in SOFT_BOOKS])
+    df["soft_o25"] = _first_available(raw, ["B365>2.5"])
+    df["soft_u25"] = _first_available(raw, ["B365<2.5"])
     df["source_file"] = path.name
     return df.dropna(subset=["date"]).reset_index(drop=True)
 
@@ -101,5 +124,5 @@ def load_dir(directory: str | Path, leagues: list[str] | None = None) -> pd.Data
 
 def quality_report(df: pd.DataFrame) -> pd.DataFrame:
     """Taux de remplissage par ligue et saison."""
-    cols = ["fthg", "hst", "dec_h", "close_h", "dec_o25", "close_o25"]
+    cols = ["fthg", "hst", "dec_h", "close_h", "ps_h", "soft_h", "max_h", "dec_o25", "ps_o25", "close_o25"]
     return df.groupby(["league", "season"])[cols].apply(lambda g: g.notna().mean()).round(3)

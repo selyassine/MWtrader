@@ -13,11 +13,12 @@ import sys
 
 import pandas as pd
 
-from mwtrader.backtest.walk_forward import BacktestConfig, predict_walk_forward, simulate_bets
+from mwtrader.backtest.walk_forward import DECISION_SOURCES, BacktestConfig, predict_walk_forward, simulate_bets
 from mwtrader.data.loader import load_dir, quality_report
 from mwtrader.evaluation.report import evaluate, verdict, write_report, write_summary
 from mwtrader.models.dixon_coles import DixonColes
 from mwtrader.models.predictors import MODELS
+from mwtrader.risk.engine import RiskLimits
 
 
 def _run(df: pd.DataFrame, start: str, end: str | None, out: str, cfg: BacktestConfig) -> dict:
@@ -57,6 +58,9 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--no-rho", action="store_true", help="Poisson indépendant (référence)")
     b.add_argument("--model", choices=MODELS, default="dc")
     b.add_argument("--skip-first-days", type=int, default=0, help="pas de pari en début de saison")
+    b.add_argument("--decision-odds", choices=DECISION_SOURCES, default="default",
+                   help="cotes jouées : default, soft (meilleur bookmaker grand public), max")
+    b.add_argument("--min-ev", type=float, default=0.03)
 
     c = sub.add_parser("compare", help="Backtest de tous les modèles et tableau comparatif")
     c.add_argument("--data-dir", default="data/raw")
@@ -66,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--out", default="reports/compare")
     c.add_argument("--models", nargs="*", choices=MODELS, default=list(MODELS))
     c.add_argument("--skip-first-days", type=int, default=0)
+    c.add_argument("--decision-odds", choices=DECISION_SOURCES, default="default")
+    c.add_argument("--min-ev", type=float, default=0.03)
 
     p = sub.add_parser("predict", help="Probabilités pour un match à venir")
     p.add_argument("--data-dir", default="data/raw")
@@ -85,12 +91,15 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "backtest":
         df = load_dir(a.data_dir, a.leagues)
         cfg = BacktestConfig(initial_bankroll=a.bankroll, fit_rho=not a.no_rho, model=a.model,
-                             skip_first_days=a.skip_first_days)
+                             skip_first_days=a.skip_first_days, decision_odds=a.decision_odds,
+                             limits=RiskLimits(min_ev=a.min_ev))
         _run(df, a.start, a.end, a.out, cfg)
     elif a.cmd == "compare":
         df = load_dir(a.data_dir, a.leagues)
         results = {m: _run(df, a.start, a.end, f"{a.out}/{m}",
-                           BacktestConfig(model=m, skip_first_days=a.skip_first_days)) for m in a.models}
+                           BacktestConfig(model=m, skip_first_days=a.skip_first_days,
+                                          decision_odds=a.decision_odds, limits=RiskLimits(min_ev=a.min_ev)))
+                   for m in a.models}
         path = write_summary(results, a.out)
         print(f"Tableau comparatif : {path}")
         print(path.read_text(encoding="utf-8"))
