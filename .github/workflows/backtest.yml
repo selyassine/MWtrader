@@ -42,23 +42,31 @@ jobs:
           key: football-data-${{ hashFiles('scripts/download_data.py') }}-v1
 
       - name: Téléchargement
-        run: python scripts/download_data.py
-
-      - name: Qualité des données
         run: |
           mkdir -p reports/validation
-          mwtrader quality | tee reports/validation/quality.txt
+          python scripts/download_data.py 2>&1 | tee reports/validation/download.log
+          ls -la data/raw >> reports/validation/download.log
+
+      - name: Qualité des données
+        shell: bash
+        run: |
+          set -o pipefail
+          mwtrader quality 2>&1 | tee reports/validation/quality.txt
 
       - name: Backtest
+        shell: bash
         run: |
-          mwtrader backtest --start "$START" --end "$END" --out reports/validation | tee reports/validation/run.log
+          set -o pipefail
+          mwtrader backtest --start "$START" --end "$END" --out reports/validation 2>&1 | tee reports/validation/run.log
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: backtest-report
           path: reports/validation
 
       - name: Publication sur la branche reports
+        if: always()
         run: |
           cp -r reports/validation /tmp/validation
           git config user.name "github-actions[bot]"
