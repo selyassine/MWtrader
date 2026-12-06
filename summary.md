@@ -1,6 +1,6 @@
 # MWtrader — paper trading en direct
 
-Dernière exécution : 2026-12-06T22:49:31Z · crédits API restants : 482
+Dernière exécution : 2026-12-06T23:39:07Z · crédits API restants : None
 
 | Indicateur | Valeur |
 | --- | --- |
@@ -14,6 +14,3 @@ Dernière exécution : 2026-12-06T22:49:31Z · crédits API restants : 482
 
 | Championnat | Matchs | Avec Pinnacle | Bookmakers |
 | --- | --- | --- | --- |
-| soccer_england_league2 | 12 | 12 | 11 |
-| soccer_spain_segunda_division | 15 | 8 | 20 |
-| soccer_france_ligue_two | 8 | 7 | 20 |
