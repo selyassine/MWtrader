@@ -26,12 +26,10 @@ soccer_netherlands_eredivisie                 Dutch Eredivisie
 soccer_norway_eliteserien                     Eliteserien - Norway
 soccer_poland_ekstraklasa                     Ekstraklasa - Poland
 soccer_portugal_primeira_liga                 Primeira Liga - Portugal
-soccer_russia_premier_league                  Premier League - Russia
 soccer_saudi_arabia_pro_league                Saudi Pro League
 soccer_spain_la_liga                          La Liga - Spain
 soccer_spain_segunda_division                 La Liga 2 - Spain
 soccer_spl                                    Premiership - Scotland
-soccer_sweden_allsvenskan                     Allsvenskan - Sweden
 soccer_switzerland_superleague                Swiss Superleague
 soccer_turkey_super_league                    Turkey Super League
 soccer_uefa_champs_league                     UEFA Champions League

@@ -224,14 +224,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_russia_premier_league",
-    "group": "Soccer",
-    "title": "Premier League - Russia",
-    "description": "Russian Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_saudi_arabia_pro_league",
     "group": "Soccer",
     "title": "Saudi Pro League",
@@ -260,14 +252,6 @@
     "group": "Soccer",
     "title": "Premiership - Scotland",
     "description": "Scottish Premiership",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_sweden_allsvenskan",
-    "group": "Soccer",
-    "title": "Allsvenskan - Sweden",
-    "description": "Swedish Soccer",
     "active": true,
     "has_outrights": false
   },
