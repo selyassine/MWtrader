@@ -1,0 +1,79 @@
+"""Chargement des CSV de football-data.co.uk vers un schéma normalisé.
+
+Schéma de sortie (une ligne par match) :
+    date, league, season, home, away, fthg, ftag,
+    dec_h, dec_d, dec_a        cotes de DÉCISION 1X2 (avant-match)
+    close_h, close_d, close_a  cotes de CLÔTURE 1X2 (évaluation uniquement)
+    dec_o25, dec_u25, close_o25, close_u25
+
+Les colonnes varient selon les saisons : on prend la première disponible
+dans l'ordre de préférence ci-dessous. Vérifier notes.txt sur le site.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+DECISION_PREF = {
+    "dec_h": ["B365H", "AvgH", "BbAvH"],
+    "dec_d": ["B365D", "AvgD", "BbAvD"],
+    "dec_a": ["B365A", "AvgA", "BbAvA"],
+    "dec_o25": ["B365>2.5", "Avg>2.5", "BbAv>2.5"],
+    "dec_u25": ["B365<2.5", "Avg<2.5", "BbAv<2.5"],
+}
+CLOSING_PREF = {
+    "close_h": ["PSCH", "AvgCH", "B365CH"],
+    "close_d": ["PSCD", "AvgCD", "B365CD"],
+    "close_a": ["PSCA", "AvgCA", "B365CA"],
+    "close_o25": ["PC>2.5", "AvgC>2.5", "B365C>2.5"],
+    "close_u25": ["PC<2.5", "AvgC<2.5", "B365C<2.5"],
+}
+
+
+def _first_available(df: pd.DataFrame, candidates: list[str]) -> pd.Series:
+    out = pd.Series(np.nan, index=df.index, dtype=float)
+    for col in candidates:
+        if col in df.columns:
+            out = out.fillna(pd.to_numeric(df[col], errors="coerce"))
+    return out
+
+
+def load_csv(path: str | Path, season: str | None = None) -> pd.DataFrame:
+    path = Path(path)
+    raw = pd.read_csv(path, encoding="latin-1", on_bad_lines="skip")
+    raw = raw.dropna(subset=["HomeTeam", "AwayTeam"])
+    df = pd.DataFrame({
+        "date": pd.to_datetime(raw["Date"], dayfirst=True, errors="coerce"),
+        "league": raw["Div"].astype(str),
+        "season": season or path.stem,
+        "home": raw["HomeTeam"].str.strip(),
+        "away": raw["AwayTeam"].str.strip(),
+        "fthg": pd.to_numeric(raw["FTHG"], errors="coerce"),
+        "ftag": pd.to_numeric(raw["FTAG"], errors="coerce"),
+    })
+    for out_col, cands in {**DECISION_PREF, **CLOSING_PREF}.items():
+        df[out_col] = _first_available(raw, cands)
+    df["source_file"] = path.name
+    return df.dropna(subset=["date"]).reset_index(drop=True)
+
+
+def load_dir(directory: str | Path, leagues: list[str] | None = None) -> pd.DataFrame:
+    """Charge tous les CSV d'un dossier. Convention de nommage : <LIGUE>_<SAISON>.csv (ex. E0_2324.csv)."""
+    frames = []
+    for p in sorted(Path(directory).glob("*.csv")):
+        league = p.stem.split("_")[0]
+        if leagues and league not in leagues:
+            continue
+        season = p.stem.split("_")[1] if "_" in p.stem else p.stem
+        frames.append(load_csv(p, season=season))
+    if not frames:
+        raise FileNotFoundError(f"Aucun CSV trouvé dans {directory}.")
+    return pd.concat(frames, ignore_index=True).sort_values(["date", "league"]).reset_index(drop=True)
+
+
+def quality_report(df: pd.DataFrame) -> pd.DataFrame:
+    """Taux de remplissage par ligue et saison."""
+    cols = ["fthg", "dec_h", "close_h", "dec_o25", "close_o25"]
+    return df.groupby(["league", "season"])[cols].apply(lambda g: g.notna().mean()).round(3)
