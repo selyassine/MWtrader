@@ -1,0 +1,261 @@
+"""Paper trading en direct de la stratégie déclarée (docs/decisions/0002).
+
+À chaque exécution :
+1. relève les cotes 1X2 (Pinnacle + bookmakers grand public) et les enregistre ;
+2. place des paris VIRTUELS quand le meilleur bookmaker grand public paie plus que
+   le prix Pinnacle sans marge (EV >= 2 %), via le Risk Engine et l'exécution papier ;
+3. fixe la cote de clôture des paris dont le match a commencé (dernier relevé avant
+   le coup d'envoi) et calcule le CLV ;
+4. règle les paris terminés à partir des scores.
+
+Aucun argent réel : seul PaperExecutionProvider est utilisé.
+"""
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from mwtrader.execution.base import Order
+from mwtrader.execution.paper import PaperExecutionProvider
+from mwtrader.live.odds_api import OddsApiClient, OddsApiError
+from mwtrader.market.devig import shin
+from mwtrader.risk.engine import Decision, MarketRequest, OutcomeQuote, PortfolioState, RiskEngine, RiskLimits
+
+DEFAULT_SPORTS = ["soccer_england_league2", "soccer_spain_segunda_division", "soccer_france_ligue_two"]
+SHARP = "pinnacle"
+EXCLUDED = ("pinnacle", "betfair_ex", "matchbook", "smarkets", "betdaq")  # référence et bourses
+INITIAL_BANKROLL = 1000.0
+MIN_LEAD = timedelta(minutes=15)       # pas de pari à moins de 15 min du coup d'envoi
+SETTLE_AFTER = timedelta(hours=2, minutes=30)
+
+SNAP_COLS = ["captured_at", "sport", "event_id", "commence_time", "home", "away",
+             "pin_h", "pin_d", "pin_a", "soft_h", "soft_d", "soft_a",
+             "soft_book_h", "soft_book_d", "soft_book_a", "n_books"]
+BET_COLS = ["bet_id", "placed_at", "sport", "event_id", "commence_time", "home", "away", "outcome",
+            "book", "odds", "fair_prob", "ev", "stake", "status", "close_fair_prob", "close_captured_at",
+            "clv", "profit", "settled_at"]
+
+
+# ------------------------------------------------------------------ dates (toujours en UTC)
+def _utc(values) -> pd.Series:
+    return pd.to_datetime(values, utc=True, format="ISO8601")
+
+
+def _utc1(value) -> pd.Timestamp:
+    ts = pd.Timestamp(value)
+    return ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
+
+
+# ------------------------------------------------------------------ parsing
+def parse_event(ev: dict, sport: str, captured_at: str) -> dict:
+    home, away = ev["home_team"], ev["away_team"]
+    side = {home: "h", away: "a", "Draw": "d"}
+    pin = {"h": np.nan, "d": np.nan, "a": np.nan}
+    soft = {"h": (np.nan, ""), "d": (np.nan, ""), "a": (np.nan, "")}
+    n_books = 0
+    for bk in ev.get("bookmakers", []):
+        key = bk["key"]
+        for mk in bk.get("markets", []):
+            if mk["key"] != "h2h":
+                continue
+            prices = {side[o["name"]]: float(o["price"]) for o in mk["outcomes"] if o["name"] in side}
+            if set(prices) != {"h", "d", "a"}:
+                continue
+            n_books += 1
+            if key == SHARP:
+                pin.update(prices)
+            elif not any(key.startswith(x) for x in EXCLUDED):
+                for s, p in prices.items():
+                    if not np.isfinite(soft[s][0]) or p > soft[s][0]:
+                        soft[s] = (p, key)
+    return {"captured_at": captured_at, "sport": sport, "event_id": ev["id"],
+            "commence_time": ev["commence_time"], "home": home, "away": away,
+            "pin_h": pin["h"], "pin_d": pin["d"], "pin_a": pin["a"],
+            "soft_h": soft["h"][0], "soft_d": soft["d"][0], "soft_a": soft["a"][0],
+            "soft_book_h": soft["h"][1], "soft_book_d": soft["d"][1], "soft_book_a": soft["a"][1],
+            "n_books": n_books}
+
+
+def fair_probs(row: pd.Series | dict) -> np.ndarray | None:
+    odds = np.array([row["pin_h"], row["pin_d"], row["pin_a"]], dtype=float)
+    if not (np.isfinite(odds).all() and (odds > 1).all()):
+        return None
+    return shin(odds)
+
+
+# ------------------------------------------------------------------ state
+def _load(path: Path, cols: list[str]) -> pd.DataFrame:
+    if path.exists() and path.stat().st_size > 0:
+        text_cols = {"event_id", "bet_id", "status", "book", "placed_at", "close_captured_at", "settled_at",
+                     "captured_at", "commence_time", "soft_book_h", "soft_book_d", "soft_book_a"}
+        return pd.read_csv(path, dtype=dict.fromkeys(text_cols & set(cols), "object"))
+    return pd.DataFrame(columns=cols)
+
+
+def portfolio_state(bets: pd.DataFrame, now: datetime) -> PortfolioState:
+    settled = bets[bets["status"].isin(["won", "lost", "void"])].copy()
+    profit = pd.to_numeric(settled["profit"], errors="coerce").fillna(0)
+    equity = INITIAL_BANKROLL + profit.sum()
+    curve = INITIAL_BANKROLL + profit.cumsum()
+    peak = max(INITIAL_BANKROLL, float(curve.max()) if len(curve) else INITIAL_BANKROLL)
+    today = settled["settled_at"].astype(str).str[:10] == now.strftime("%Y-%m-%d")
+    day_start = equity - profit[today.to_numpy()].sum()
+    open_exp = pd.to_numeric(bets.loc[bets["status"] == "open", "stake"], errors="coerce").sum()
+    return PortfolioState(bankroll=max(equity, 0.01), peak_bankroll=peak,
+                          open_exposure=float(open_exp), day_start_bankroll=max(day_start, 0.01))
+
+
+# ------------------------------------------------------------------ run
+def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiClient | None = None,
+        now: datetime | None = None, place_bets: bool = True, min_ev: float = 0.02) -> dict:
+    state = Path(state_dir)
+    state.mkdir(parents=True, exist_ok=True)
+    client = client or OddsApiClient()
+    now = now or datetime.now(UTC)
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    sports = sports or DEFAULT_SPORTS
+    log: dict = {"run_at": stamp, "sports": {}, "errors": []}
+
+    snaps = _load(state / "snapshots.csv", SNAP_COLS)
+    bets = _load(state / "bets.csv", BET_COLS)
+
+    # 1. Relevé des cotes
+    new_rows = []
+    for sport in sports:
+        try:
+            events = client.odds(sport)
+        except OddsApiError as exc:
+            log["errors"].append(str(exc))
+            continue
+        rows = [parse_event(ev, sport, stamp) for ev in events]
+        new_rows += rows
+        books = sorted({bk["key"] for ev in events for bk in ev.get("bookmakers", [])})
+        log["sports"][sport] = {"events": len(events), "with_pinnacle": int(sum(np.isfinite(r["pin_h"]) for r in rows)),
+                                "bookmakers": books}
+    fresh = pd.DataFrame(new_rows, columns=SNAP_COLS)
+    snaps = pd.concat([snaps, fresh], ignore_index=True) if len(snaps) else fresh
+
+    # 2. Paris virtuels
+    engine = RiskEngine(RiskLimits(min_ev=min_ev))
+    broker = PaperExecutionProvider()
+    placed = 0
+    if place_bets:
+        already = set(bets["event_id"].astype(str))
+        for _, row in fresh.iterrows():
+            kickoff = _utc1(row["commence_time"]).to_pydatetime()
+            if row["event_id"] in already or kickoff - now < MIN_LEAD:
+                continue
+            p = fair_probs(row)
+            soft = np.array([row["soft_h"], row["soft_d"], row["soft_a"]], dtype=float)
+            if p is None or not (np.isfinite(soft).all() and (soft > 1).all()):
+                continue
+            req = MarketRequest(
+                event_id=row["event_id"], market="1x2",
+                quotes=[OutcomeQuote(outcome=o, probability=float(pi), odds=float(od))
+                        for o, pi, od in zip("HDA", p, soft, strict=True)],
+                odds_age_minutes=0, model_validated=True, inputs_complete=True)
+            for dec, o, pi, od in zip(engine.evaluate(req, portfolio_state(bets, now)), "HDA", p, soft, strict=True):
+                if dec.decision is not Decision.APPROVE:
+                    continue
+                fill = broker.place(Order(event_id=row["event_id"], market="1x2", outcome=o, stake=dec.stake,
+                                          odds=float(od), placed_at=now))
+                if fill.status != "filled":
+                    continue
+                bet = {"bet_id": f"{row['event_id']}-{o}", "placed_at": stamp, "sport": row["sport"],
+                       "event_id": row["event_id"], "commence_time": row["commence_time"],
+                       "home": row["home"], "away": row["away"], "outcome": o,
+                       "book": row[f"soft_book_{o.lower()}"], "odds": float(od), "fair_prob": float(pi),
+                       "ev": dec.expected_value, "stake": dec.stake, "status": "open"}
+                bets = pd.concat([bets, pd.DataFrame([bet])], ignore_index=True)
+                placed += 1
+    log["bets_placed"] = placed
+
+    # 3. Cote de clôture (dernier relevé Pinnacle avant le coup d'envoi)
+    for i, b in bets.iterrows():
+        if pd.notna(b.get("close_fair_prob")) or _utc1(b["commence_time"]) > _utc1(now):
+            continue
+        ev = snaps[(snaps["event_id"].astype(str) == str(b["event_id"]))
+                   & (_utc(snaps["captured_at"]) < _utc(b["commence_time"]))
+                   & snaps["pin_h"].notna()]
+        if ev.empty:
+            continue
+        last = ev.sort_values("captured_at").iloc[-1]
+        p = fair_probs(last)
+        if p is None:
+            continue
+        pc = float(p["HDA".index(b["outcome"])])
+        bets.loc[i, ["close_fair_prob", "close_captured_at", "clv"]] = [pc, last["captured_at"],
+                                                                       float(np.log(b["odds"] * pc))]
+
+    # 4. Règlement
+    due = bets[(bets["status"] == "open")
+               & (_utc(bets["commence_time"]) < _utc1(now - SETTLE_AFTER))]
+    settled = 0
+    for sport in sorted(due["sport"].unique()):
+        try:
+            scores = {s["id"]: s for s in client.scores(sport) if s.get("completed")}
+        except OddsApiError as exc:
+            log["errors"].append(str(exc))
+            continue
+        for i, b in due[due["sport"] == sport].iterrows():
+            s = scores.get(str(b["event_id"]))
+            if not s or not s.get("scores"):
+                continue
+            goals = {x["name"]: int(x["score"]) for x in s["scores"]}
+            hg, ag = goals.get(b["home"]), goals.get(b["away"])
+            if hg is None or ag is None:
+                continue
+            result = "H" if hg > ag else "D" if hg == ag else "A"
+            won = result == b["outcome"]
+            bets.loc[i, ["status", "profit", "settled_at"]] = [
+                "won" if won else "lost", float(b["stake"] * (b["odds"] - 1) if won else -b["stake"]), stamp]
+            settled += 1
+    log["bets_settled"] = settled
+    log["credits_remaining"], log["credits_used"] = client.remaining, client.used
+
+    snaps[SNAP_COLS].to_csv(state / "snapshots.csv", index=False)
+    bets.reindex(columns=BET_COLS).to_csv(state / "bets.csv", index=False)
+    with (state / "runs.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(log, default=str) + "\n")
+    (state / "summary.md").write_text(summary(bets, log, now), encoding="utf-8")
+    return log
+
+
+def summary(bets: pd.DataFrame, log: dict, now: datetime) -> str:
+    st = portfolio_state(bets, now)
+    done = bets[bets["status"].isin(["won", "lost"])]
+    staked = pd.to_numeric(done["stake"], errors="coerce").sum()
+    profit = pd.to_numeric(done["profit"], errors="coerce").sum()
+    clv = pd.to_numeric(bets["clv"], errors="coerce").dropna()
+    if len(clv) > 1:
+        se = clv.std(ddof=1) / np.sqrt(len(clv))
+        clv_txt = f"{clv.mean():+.2%} (IC 95 % [{clv.mean() - 1.96 * se:+.2%} ; {clv.mean() + 1.96 * se:+.2%}])"
+    else:
+        clv_txt = "pas encore assez de paris clôturés"
+    lines = [
+        "# MWtrader — paper trading en direct",
+        "",
+        f"Dernière exécution : {log['run_at']} · crédits API restants : {log.get('credits_remaining')}",
+        "",
+        "| Indicateur | Valeur |",
+        "| --- | --- |",
+        f"| Capital virtuel | {st.bankroll:.2f} (départ {INITIAL_BANKROLL:.0f}) |",
+        f"| Paris placés | {len(bets)} (ouverts : {int((bets['status'] == 'open').sum())}) |",
+        f"| Paris réglés | {len(done)} · ROI {profit / staked:+.2%} |" if staked else "| Paris réglés | 0 |",
+        f"| CLV moyen (critère principal) | {clv_txt} |",
+        f"| Paris avec CLV > 0 | {(clv > 0).mean():.0%} sur {len(clv)} |" if len(clv) else "| Paris avec CLV > 0 | — |",
+        "",
+        "## Dernier relevé",
+        "",
+        "| Championnat | Matchs | Avec Pinnacle | Bookmakers |",
+        "| --- | --- | --- | --- |",
+    ]
+    for sport, s in log["sports"].items():
+        lines.append(f"| {sport} | {s['events']} | {s['with_pinnacle']} | {len(s['bookmakers'])} |")
+    if log["errors"]:
+        lines += ["", "## Erreurs", ""] + [f"- {e}" for e in log["errors"]]
+    return "\n".join(lines) + "\n"

@@ -36,6 +36,15 @@ mwtrader predict --league E0 --home Arsenal --away Chelsea
 
 Chaque backtest écrit `report.html`, `results.json`, `bets.csv` et `equity.csv` dans le dossier `--out`.
 
+## Paper trading en direct
+
+Le workflow `Paper trading` tourne 3 fois par jour sur GitHub (7 h 17, 13 h 17, 19 h 17 UTC). Il applique la stratégie déclarée dans `docs/decisions/0002` avec The Odds API (secret `ODDS_API_KEY`) : relevé des cotes Pinnacle et des bookmakers grand public, paris **virtuels** via le Risk Engine, CLV à la clôture, règlement avec les scores. Résultats sur la branche `paper` (`summary.md`, `bets.csv`, `snapshots.csv`).
+
+```bash
+mwtrader live-sports                 # championnats disponibles
+mwtrader live --state state          # une exécution en local (ODDS_API_KEY dans l'environnement)
+```
+
 ## Structure
 
 ```text

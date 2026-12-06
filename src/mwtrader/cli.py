@@ -9,7 +9,9 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -73,6 +75,15 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--decision-odds", choices=DECISION_SOURCES, default="default")
     c.add_argument("--min-ev", type=float, default=0.03)
 
+    lv = sub.add_parser("live", help="Paper trading en direct (The Odds API, ODDS_API_KEY)")
+    lv.add_argument("--state", default="state")
+    lv.add_argument("--sports", nargs="*", default=None)
+    lv.add_argument("--no-bets", action="store_true", help="relever les cotes sans parier")
+    lv.add_argument("--min-ev", type=float, default=0.02)
+
+    ls = sub.add_parser("live-sports", help="Liste les championnats de football disponibles sur The Odds API")
+    ls.add_argument("--out", default=None)
+
     p = sub.add_parser("predict", help="Probabilités pour un match à venir")
     p.add_argument("--data-dir", default="data/raw")
     p.add_argument("--league", required=True)
@@ -103,6 +114,20 @@ def main(argv: list[str] | None = None) -> int:
         path = write_summary(results, a.out)
         print(f"Tableau comparatif : {path}")
         print(path.read_text(encoding="utf-8"))
+    elif a.cmd == "live":
+        from mwtrader.live.runner import run
+        log = run(a.state, a.sports, place_bets=not a.no_bets, min_ev=a.min_ev)
+        print(json.dumps(log, indent=2, default=str))
+        if log["errors"] and not log["sports"]:
+            return 1
+    elif a.cmd == "live-sports":
+        from mwtrader.live.odds_api import OddsApiClient
+        client = OddsApiClient()
+        soccer = [s for s in client.sports() if s["group"] == "Soccer"]
+        for s in soccer:
+            print(f"{s['key']:45s} {s['title']}")
+        if a.out:
+            Path(a.out).write_text(json.dumps(soccer, indent=2), encoding="utf-8")
     elif a.cmd == "predict":
         df = load_dir(a.data_dir, [a.league])
         ref = df["date"].max() + pd.Timedelta(days=1)

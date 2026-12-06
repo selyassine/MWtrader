@@ -1,0 +1,59 @@
+name: Paper trading
+
+# Paper trading en direct de la stratégie déclarée (docs/decisions/0002). Aucun argent réel.
+# État (relevés, paris virtuels, résumé) conservé sur la branche `paper`.
+# Coût : ~1 crédit par championnat et par exécution (+2 par règlement) -> ~300-400 crédits/mois.
+on:
+  schedule:
+    - cron: "17 7,13,19 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/paper.yml"
+      - "src/mwtrader/live/**"
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+
+      - name: Récupération de l'état
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads origin paper > /dev/null; then
+            git clone -q --depth 1 --branch paper "$REPO" state
+          else
+            mkdir state && cd state && git init -q -b paper && git remote add origin "$REPO"
+          fi
+
+      - name: Championnats disponibles (gratuit)
+        run: mwtrader live-sports --out state/sports.json > state/sports.txt
+
+      - name: Relevé, paris virtuels, clôture, règlement
+        run: mwtrader live --state state
+
+      - name: Sauvegarde de l'état
+        if: always()
+        run: |
+          cd state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Paper trading $(date -u +%FT%H:%MZ)" || echo "rien à enregistrer"
+          git push -q origin HEAD:paper
