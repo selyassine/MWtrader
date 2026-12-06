@@ -165,6 +165,10 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
     # 1. Relevé des cotes
     books = allowed_books()
     log["books"] = list(books)
+    # Un pari ouvert chez un bookmaker sorti de la liste blanche ne compte pas : annulé
+    off_list = (bets["status"] == "open") & ~bets["book"].isin(books)
+    bets.loc[off_list, ["status", "profit", "settled_at"]] = ["void", 0.0, stamp]
+    log["bets_voided_off_list"] = int(off_list.sum())
     new_rows = []
     for sport in sports:
         try:

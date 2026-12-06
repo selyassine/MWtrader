@@ -113,3 +113,11 @@ def test_whitelist_applies_to_every_sport(tmp_path):
     run(tmp_path, ["s1", "s2"], FakeClient([event("e7", NOW + timedelta(days=1))]), now=NOW, place_bets=False)
     snaps = pd.read_csv(tmp_path / "snapshots.csv")
     assert set(snaps["soft_book_h"]) == {"betsson"}
+
+
+def test_open_bet_off_whitelist_is_voided(tmp_path, monkeypatch):
+    run(tmp_path, ["s"], FakeClient([event("e8", NOW + timedelta(days=1))]), now=NOW)
+    monkeypatch.setenv("MWTRADER_BOOKS", "onexbet")
+    log = run(tmp_path, ["s"], FakeClient([]), now=NOW + timedelta(hours=1))
+    bets = pd.read_csv(tmp_path / "bets.csv")
+    assert log["bets_voided_off_list"] == 1 and bets.loc[0, "status"] == "void"
