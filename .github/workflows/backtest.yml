@@ -1,0 +1,72 @@
+name: Backtest
+
+# Télécharge les données football-data, lance le backtest et publie le rapport
+# sur la branche `reports` (et en artefact téléchargeable dans l'onglet Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Début de la période testée"
+        default: "2022-07-01"
+      end:
+        description: "Fin de la période testée"
+        default: "2024-06-30"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - ".github/workflows/backtest.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      START: ${{ github.event.inputs.start || '2022-07-01' }}
+      END: ${{ github.event.inputs.end || '2024-06-30' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+
+      - name: Cache des données
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: football-data-${{ hashFiles('scripts/download_data.py') }}-v1
+
+      - name: Téléchargement
+        run: python scripts/download_data.py
+
+      - name: Qualité des données
+        run: |
+          mkdir -p reports/validation
+          mwtrader quality | tee reports/validation/quality.txt
+
+      - name: Backtest
+        run: |
+          mwtrader backtest --start "$START" --end "$END" --out reports/validation | tee reports/validation/run.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-report
+          path: reports/validation
+
+      - name: Publication sur la branche reports
+        run: |
+          cp -r reports/validation /tmp/validation
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan reports
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/validation/. .
+          git add .
+          git commit -qm "Rapport de backtest ${START} -> ${END} ($(date -u +%F))"
+          git push -f origin reports
