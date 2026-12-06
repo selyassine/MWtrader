@@ -1,6 +1,6 @@
 # MWtrader — paper trading en direct
 
-Dernière exécution : 2026-12-06T08:16:06Z · crédits API restants : 485
+Dernière exécution : 2026-12-06T17:28:24Z · crédits API restants : None
 
 | Indicateur | Valeur |
 | --- | --- |
@@ -8,12 +8,9 @@ Dernière exécution : 2026-12-06T08:16:06Z · crédits API restants : 485
 | Paris placés | 6 (ouverts : 1) |
 | Paris réglés | 0 |
 | CLV moyen (critère principal) | pas encore assez de paris clôturés |
-| Paris avec CLV > 0 | — |
+| Paris avec CLV > 0 | 100% sur 1 |
 
 ## Dernier relevé
 
 | Championnat | Matchs | Avec Pinnacle | Bookmakers |
 | --- | --- | --- | --- |
-| soccer_england_league2 | 12 | 12 | 11 |
-| soccer_spain_segunda_division | 15 | 11 | 20 |
-| soccer_france_ligue_two | 8 | 7 | 20 |
