@@ -174,9 +174,9 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
             continue
         rows = [parse_event(ev, sport, stamp, books) for ev in events]
         new_rows += rows
-        books = sorted({bk["key"] for ev in events for bk in ev.get("bookmakers", [])})
+        seen = sorted({bk["key"] for ev in events for bk in ev.get("bookmakers", [])})
         log["sports"][sport] = {"events": len(events), "with_pinnacle": int(sum(np.isfinite(r["pin_h"]) for r in rows)),
-                                "bookmakers": books}
+                                "bookmakers": seen}
     fresh = pd.DataFrame(new_rows, columns=SNAP_COLS)
     snaps = pd.concat([snaps, fresh], ignore_index=True) if len(snaps) else fresh
 

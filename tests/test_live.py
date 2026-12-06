@@ -106,3 +106,10 @@ def test_unsettled_bet_is_voided(tmp_path):
     log = run(tmp_path, ["s"], FakeClient([], []), now=kickoff + timedelta(days=4), mode="close")
     bets = pd.read_csv(tmp_path / "bets.csv")
     assert log["bets_voided"] == 1 and bets.loc[0, "status"] == "void" and bets.loc[0, "profit"] == 0
+
+
+def test_whitelist_applies_to_every_sport(tmp_path):
+    # régression : la liste blanche ne doit pas être écrasée après le premier championnat
+    run(tmp_path, ["s1", "s2"], FakeClient([event("e7", NOW + timedelta(days=1))]), now=NOW, place_bets=False)
+    snaps = pd.read_csv(tmp_path / "snapshots.csv")
+    assert set(snaps["soft_book_h"]) == {"betsson"}
