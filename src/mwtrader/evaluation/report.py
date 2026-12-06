@@ -96,7 +96,11 @@ def evaluate(preds: pd.DataFrame, bets: pd.DataFrame, equity: pd.DataFrame,
             ok = np.isfinite(fair)
             if ok.any():
                 c = clv(b["odds"].to_numpy()[ok], fair[ok])
+                se_c = c.std(ddof=1) / np.sqrt(len(c)) if len(c) > 1 else np.inf
                 res["betting"]["clv_1x2"] = {"mean_log_clv": float(c.mean()), "share_positive": float((c > 0).mean()),
+                                             "ci_low": float(c.mean() - 1.96 * se_c),
+                                             "ci_high": float(c.mean() + 1.96 * se_c),
+                                             "p_clv_positive": float(norm.sf(c.mean() / se_c)) if se_c > 0 else 1.0,
                                              "n": int(ok.sum())}
     res["reliability_1x2"] = reliability_table(model_p, y).to_dict(orient="records")
     return res
