@@ -1,11 +1,11 @@
 # MWtrader — paper trading en direct
 
-Dernière exécution : 2026-12-06T07:57:12Z · crédits API restants : 497
+Dernière exécution : 2026-12-06T08:06:18Z · crédits API restants : 494
 
 | Indicateur | Valeur |
 | --- | --- |
 | Capital virtuel | 1000.00 (départ 1000) |
-| Paris placés | 5 (ouverts : 5) |
+| Paris placés | 6 (ouverts : 6) |
 | Paris réglés | 0 |
 | CLV moyen (critère principal) | pas encore assez de paris clôturés |
 | Paris avec CLV > 0 | — |
