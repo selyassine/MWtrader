@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MWtrader — paper trading</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1c1a;--mute:#6b6b66;--line:#e4e3de;--acc:#2f5d8a;--pos:#2e7d4f;--neg:#b3392f}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e22;--ink:#ececea;--mute:#9a9a95;--line:#2c3036;--acc:#7aa7d6;--pos:#5fb383;--neg:#e0746a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:28px 0 10px}.small,.kpi-s,.tick{color:var(--mute);font-size:12px}
+.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);padding:10px 14px;border-radius:8px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi-t{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.kpi-v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi.pos .kpi-v{color:var(--pos)}.kpi.neg .kpi-v{color:var(--neg)}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.progress>div{height:100%;background:var(--acc)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto}
+svg{width:100%;height:auto}.line{fill:none;stroke:var(--acc);stroke-width:2}.dot{fill:var(--acc)}.grid{stroke:var(--line)}.ref{stroke:var(--mute);stroke-dasharray:4 4}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:500;font-size:12px}td.num,th.num{text-align:right}td.match{white-space:normal;min-width:180px}
+.st{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--line)}.st-won{color:var(--pos)}.st-lost{color:var(--neg)}
+.empty{color:var(--mute);text-align:center}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}
+ul.err{color:var(--neg);margin:6px 0 0 18px;padding:0}footer{margin-top:32px;color:var(--mute);font-size:12px}
+</style></head><body><main>
+<header><h1>MWtrader — paper trading</h1>
+<div class="small">Mis à jour 06/12 09:16 (heure de Tunis) · crédits API : 485</div></header>
+<div class="banner">Paris <strong>virtuels</strong> uniquement. Stratégie : prix Pinnacle sans marge contre les bookmakers de la liste blanche (EV ≥ 2 %). Le chiffre qui compte est le <strong>CLV</strong> ; le ROI reste dominé par le hasard sur quelques centaines de paris.
+<div class="progress" title="0 / 300 paris clôturés"><div style="width:0%"></div></div>
+<div class="small">0 / 300 paris clôturés avant de conclure</div></div>
+<section class="kpis"><div class='kpi '><div class='kpi-t'>Capital virtuel</div><div class='kpi-v'>1 000.00</div><div class='kpi-s'>départ 1 000</div></div><div class='kpi '><div class='kpi-t'>CLV moyen</div><div class='kpi-v'>—</div><div class='kpi-s'>en attente de paris clôturés</div></div><div class='kpi '><div class='kpi-t'>Paris clôturés</div><div class='kpi-v'>0</div><div class='kpi-s'>objectif 300 pour conclure</div></div><div class='kpi '><div class='kpi-t'>ROI réglé</div><div class='kpi-v'>—</div><div class='kpi-s'>0 paris réglés · indicatif</div></div><div class='kpi '><div class='kpi-t'>Exposition ouverte</div><div class='kpi-v'>6.82</div><div class='kpi-s'>1 pari ouvert</div></div></section>
+<h2>Évolution</h2>
+<section class="charts">
+<div class="card"><div class="small">Capital virtuel après chaque pari réglé</div><p class='empty'>Capital virtuel : pas encore assez de points.</p></div>
+<div class="card"><div class="small">CLV moyen cumulé (au-dessus de 0 = on bat la clôture)</div><p class='empty'>CLV moyen cumulé : pas encore assez de points.</p></div>
+</section>
+<h2>Paris ouverts</h2>
+<div class="card"><table><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Pari</th><th>Bookmaker</th><th class="num">Cote</th><th class="num">EV</th><th class="num">Mise</th><th class="num">CLV</th><th>Statut</th></tr></thead>
+<tbody><tr><td>12/12 14:00</td><td class='match'>Pau FC – Saint Etienne<div class='small'>Ligue 2 (FRA)</div></td><td>Domicile</td><td>betsson</td><td class='num'>4.80</td><td class='num'>+10.4%</td><td class='num'>6.82</td><td class='num'>—</td><td><span class='st st-open'>Ouvert</span></td></tr></tbody></table></div>
+<h2>Paris réglés <span class="small">(20 derniers ; liste complète dans bets.csv)</span></h2>
+<div class="card"><table><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Pari</th><th>Bookmaker</th><th class="num">Cote</th><th class="num">EV</th><th class="num">Mise</th><th class="num">Gain</th><th>Statut</th></tr></thead>
+<tbody><tr><td colspan='9' class='empty'>Aucun pari.</td></tr></tbody></table></div>
+<h2>Détail</h2>
+<section class="two">
+<div class="card"><table><thead><tr><th>Championnat</th><th class="num">Paris</th><th class="num">CLV</th><th class="num">Gain</th></tr></thead><tbody><tr><td>Ligue 2 (FRA)</td><td class='num'>1</td><td class='num'>—</td><td class='num'>+0.00</td></tr></tbody></table></div>
+<div class="card"><table><thead><tr><th>Bookmaker</th><th class="num">Paris</th><th class="num">CLV</th><th class="num">Gain</th></tr></thead><tbody><tr><td>betsson</td><td class='num'>1</td><td class='num'>—</td><td class='num'>+0.00</td></tr></tbody></table></div>
+<div class="card"><div class="small">Dernier relevé complet</div><table><thead><tr><th>Championnat</th><th class="num">Matchs</th><th class="num">Avec Pinnacle</th></tr></thead><tbody><tr><td>League Two (ANG)</td><td class='num'>12</td><td class='num'>12</td></tr><tr><td>Segunda División (ESP)</td><td class='num'>15</td><td class='num'>11</td></tr><tr><td>Ligue 2 (FRA)</td><td class='num'>8</td><td class='num'>7</td></tr></tbody></table></div>
+</section>
+<footer>MWtrader · données The Odds API · aucune mise réelle.</footer>
+</main></body></html>
