@@ -11,6 +11,7 @@ dans l'ordre de préférence ci-dessous. Vérifier notes.txt sur le site.
 """
 from __future__ import annotations
 
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -40,13 +41,32 @@ def _first_available(df: pd.DataFrame, candidates: list[str]) -> pd.Series:
     return out
 
 
-def load_csv(path: str | Path, season: str | None = None) -> pd.DataFrame:
+def _parse_dates(s: pd.Series) -> pd.Series:
+    """Dates football-data : jj/mm/aa (anciennes saisons) ou jj/mm/aaaa."""
+    s = s.astype(str).str.strip()
+    long = pd.to_datetime(s, format="%d/%m/%Y", errors="coerce")
+    short = pd.to_datetime(s, format="%d/%m/%y", errors="coerce")
+    return long.fillna(short)
+
+
+def _read_raw(path: Path) -> pd.DataFrame:
+    raw = pd.read_csv(path, encoding="latin-1", on_bad_lines="skip", low_memory=False)
+    # BOM UTF-8 lu en latin-1 (« ï»¿Div »), espaces parasites
+    raw.columns = [str(c).replace("\ufeff", "").replace("ï»¿", "").strip() for c in raw.columns]
+    return raw.loc[:, ~raw.columns.str.startswith("Unnamed")]
+
+
+def load_csv(path: str | Path, season: str | None = None, league: str | None = None) -> pd.DataFrame:
     path = Path(path)
-    raw = pd.read_csv(path, encoding="latin-1", on_bad_lines="skip")
+    raw = _read_raw(path)
+    missing = {"Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"} - set(raw.columns)
+    if missing:
+        raise ValueError(f"{path.name} : colonnes manquantes {sorted(missing)}")
     raw = raw.dropna(subset=["HomeTeam", "AwayTeam"])
+    league = league or (raw["Div"].astype(str) if "Div" in raw.columns else path.stem.split("_")[0])
     df = pd.DataFrame({
-        "date": pd.to_datetime(raw["Date"], dayfirst=True, errors="coerce"),
-        "league": raw["Div"].astype(str),
+        "date": _parse_dates(raw["Date"]),
+        "league": league,
         "season": season or path.stem,
         "home": raw["HomeTeam"].str.strip(),
         "away": raw["AwayTeam"].str.strip(),
@@ -67,7 +87,10 @@ def load_dir(directory: str | Path, leagues: list[str] | None = None) -> pd.Data
         if leagues and league not in leagues:
             continue
         season = p.stem.split("_")[1] if "_" in p.stem else p.stem
-        frames.append(load_csv(p, season=season))
+        try:
+            frames.append(load_csv(p, season=season, league=league))
+        except ValueError as exc:
+            warnings.warn(str(exc), stacklevel=2)
     if not frames:
         raise FileNotFoundError(f"Aucun CSV trouvé dans {directory}.")
     return pd.concat(frames, ignore_index=True).sort_values(["date", "league"]).reset_index(drop=True)

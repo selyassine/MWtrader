@@ -46,6 +46,7 @@ jobs:
           mkdir -p reports/validation
           python scripts/download_data.py 2>&1 | tee reports/validation/download.log
           ls -la data/raw >> reports/validation/download.log
+          for f in data/raw/*.csv; do echo "$(basename $f): $(head -c 400 $f | head -1)"; done > reports/validation/headers.txt
 
       - name: Qualité des données
         shell: bash
