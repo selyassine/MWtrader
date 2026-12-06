@@ -14,7 +14,7 @@ def req(quotes, **kw):
     return MarketRequest(quotes=[OutcomeQuote(outcome=o, probability=p, odds=od) for o, p, od in quotes], **base)
 
 
-VALUE = [("H", 0.55, 2.10), ("D", 0.25, 3.40), ("A", 0.20, 4.00)]
+VALUE = [("H", 0.55, 2.05), ("D", 0.25, 3.40), ("A", 0.20, 4.00)]
 
 
 def test_kelly_single():
@@ -82,3 +82,8 @@ def test_deterministic():
 def test_limits_are_frozen():
     with pytest.raises(ValidationError):
         RiskLimits().max_stake_pct = 0.5
+
+
+def test_suspicious_ev_rejected():
+    out = RiskEngine().evaluate(req([("H", 0.55, 2.40), ("D", 0.25, 3.40), ("A", 0.20, 4.00)]), STATE)
+    assert out[0].decision is Decision.REJECT and "ev_suspecte" in out[0].reasons  # EV = +32 %

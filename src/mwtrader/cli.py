@@ -80,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     lv.add_argument("--sports", nargs="*", default=None)
     lv.add_argument("--no-bets", action="store_true", help="relever les cotes sans parier")
     lv.add_argument("--min-ev", type=float, default=0.02)
+    lv.add_argument("--mode", choices=["full", "close"], default="full",
+                    help="full : tous les championnats ; close : relevé de clôture des paris imminents")
 
     ls = sub.add_parser("live-sports", help="Liste les championnats de football disponibles sur The Odds API")
     ls.add_argument("--out", default=None)
@@ -116,9 +118,9 @@ def main(argv: list[str] | None = None) -> int:
         print(path.read_text(encoding="utf-8"))
     elif a.cmd == "live":
         from mwtrader.live.runner import run
-        log = run(a.state, a.sports, place_bets=not a.no_bets, min_ev=a.min_ev)
+        log = run(a.state, a.sports, place_bets=not a.no_bets, min_ev=a.min_ev, mode=a.mode)
         print(json.dumps(log, indent=2, default=str))
-        if log["errors"] and not log["sports"]:
+        if log["errors"] and not log["sports"] and a.mode == "full":
             return 1
     elif a.cmd == "live-sports":
         from mwtrader.live.odds_api import OddsApiClient

@@ -13,6 +13,7 @@ Aucun argent réel : seul PaperExecutionProvider est utilisé.
 from __future__ import annotations
 
 import json
+import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -27,7 +28,13 @@ from mwtrader.risk.engine import Decision, MarketRequest, OutcomeQuote, Portfoli
 
 DEFAULT_SPORTS = ["soccer_england_league2", "soccer_spain_segunda_division", "soccer_france_ligue_two"]
 SHARP = "pinnacle"
-EXCLUDED = ("pinnacle", "betfair_ex", "matchbook", "smarkets", "betdaq")  # référence et bourses
+# Liste blanche : bookmakers internationaux sans restriction de pays (à adapter à ce qui
+# t'est réellement accessible). Surchargeable par la variable d'environnement MWTRADER_BOOKS.
+DEFAULT_BOOKS = ("onexbet", "marathonbet", "betsson", "sport888", "coolbet", "betonlineag")
+MAX_QUOTE_AGE = timedelta(minutes=60)  # une cote plus ancienne est jugée périmée
+CLOSE_WINDOW = timedelta(minutes=75)   # mode « close » : matchs qui commencent bientôt
+CLOSE_REFRESH = timedelta(minutes=40)  # pas de nouveau relevé si le dernier est plus récent
+VOID_AFTER = timedelta(days=3)         # au-delà, un pari non réglé est annulé (match reporté)
 INITIAL_BANKROLL = 1000.0
 MIN_LEAD = timedelta(minutes=15)       # pas de pari à moins de 15 min du coup d'envoi
 SETTLE_AFTER = timedelta(hours=2, minutes=30)
@@ -51,7 +58,14 @@ def _utc1(value) -> pd.Timestamp:
 
 
 # ------------------------------------------------------------------ parsing
-def parse_event(ev: dict, sport: str, captured_at: str) -> dict:
+def allowed_books() -> tuple[str, ...]:
+    env = os.environ.get("MWTRADER_BOOKS", "").strip()
+    return tuple(b.strip() for b in env.split(",") if b.strip()) if env else DEFAULT_BOOKS
+
+
+def parse_event(ev: dict, sport: str, captured_at: str, books: tuple[str, ...] | None = None) -> dict:
+    books = books or allowed_books()
+    now = _utc1(captured_at)
     home, away = ev["home_team"], ev["away_team"]
     side = {home: "h", away: "a", "Draw": "d"}
     pin = {"h": np.nan, "d": np.nan, "a": np.nan}
@@ -59,6 +73,11 @@ def parse_event(ev: dict, sport: str, captured_at: str) -> dict:
     n_books = 0
     for bk in ev.get("bookmakers", []):
         key = bk["key"]
+        if key != SHARP and key not in books:
+            continue
+        upd = bk.get("last_update")
+        if upd and now - _utc1(upd) > MAX_QUOTE_AGE:
+            continue  # cote périmée
         for mk in bk.get("markets", []):
             if mk["key"] != "h2h":
                 continue
@@ -68,7 +87,7 @@ def parse_event(ev: dict, sport: str, captured_at: str) -> dict:
             n_books += 1
             if key == SHARP:
                 pin.update(prices)
-            elif not any(key.startswith(x) for x in EXCLUDED):
+            else:
                 for s, p in prices.items():
                     if not np.isfinite(soft[s][0]) or p > soft[s][0]:
                         soft[s] = (p, key)
@@ -110,20 +129,42 @@ def portfolio_state(bets: pd.DataFrame, now: datetime) -> PortfolioState:
 
 
 # ------------------------------------------------------------------ run
+def sports_to_close(bets: pd.DataFrame, snaps: pd.DataFrame, now: datetime) -> list[str]:
+    """Championnats ayant un pari ouvert dont le match commence bientôt et sans relevé récent."""
+    if bets.empty:
+        return []
+    ko = _utc(bets["commence_time"])
+    soon = bets[(bets["status"] == "open") & (ko > _utc1(now)) & (ko <= _utc1(now + CLOSE_WINDOW))]
+    out = []
+    for sport, g in soon.groupby("sport"):
+        recent = snaps[(snaps["sport"] == sport) & snaps["event_id"].isin(g["event_id"])]
+        last = _utc(recent["captured_at"]).max() if len(recent) else None
+        if last is None or pd.isna(last) or _utc1(now) - last > CLOSE_REFRESH:
+            out.append(sport)
+    return sorted(out)
+
+
 def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiClient | None = None,
-        now: datetime | None = None, place_bets: bool = True, min_ev: float = 0.02) -> dict:
+        now: datetime | None = None, place_bets: bool = True, min_ev: float = 0.02,
+        mode: str = "full") -> dict:
+    """mode « full » : tous les championnats ; mode « close » : seulement ceux qui ont
+    un pari ouvert sur le point de commencer (relevé de clôture, économe en crédits)."""
     state = Path(state_dir)
     state.mkdir(parents=True, exist_ok=True)
     client = client or OddsApiClient()
     now = now or datetime.now(UTC)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     sports = sports or DEFAULT_SPORTS
-    log: dict = {"run_at": stamp, "sports": {}, "errors": []}
+    log: dict = {"run_at": stamp, "mode": mode, "sports": {}, "errors": []}
 
     snaps = _load(state / "snapshots.csv", SNAP_COLS)
     bets = _load(state / "bets.csv", BET_COLS)
+    if mode == "close":
+        sports = sports_to_close(bets, snaps, now)
 
     # 1. Relevé des cotes
+    books = allowed_books()
+    log["books"] = list(books)
     new_rows = []
     for sport in sports:
         try:
@@ -131,7 +172,7 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
         except OddsApiError as exc:
             log["errors"].append(str(exc))
             continue
-        rows = [parse_event(ev, sport, stamp) for ev in events]
+        rows = [parse_event(ev, sport, stamp, books) for ev in events]
         new_rows += rows
         books = sorted({bk["key"] for ev in events for bk in ev.get("bookmakers", [])})
         log["sports"][sport] = {"events": len(events), "with_pinnacle": int(sum(np.isfinite(r["pin_h"]) for r in rows)),
@@ -214,7 +255,11 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
             bets.loc[i, ["status", "profit", "settled_at"]] = [
                 "won" if won else "lost", float(b["stake"] * (b["odds"] - 1) if won else -b["stake"]), stamp]
             settled += 1
+    # Pari toujours ouvert longtemps après le match (reporté, annulé, score introuvable) : annulé
+    stale = (bets["status"] == "open") & (_utc(bets["commence_time"]) < _utc1(now - VOID_AFTER))
+    bets.loc[stale, ["status", "profit", "settled_at"]] = ["void", 0.0, stamp]
     log["bets_settled"] = settled
+    log["bets_voided"] = int(stale.sum())
     log["credits_remaining"], log["credits_used"] = client.remaining, client.used
 
     snaps[SNAP_COLS].to_csv(state / "snapshots.csv", index=False)

@@ -2,10 +2,13 @@ name: Paper trading
 
 # Paper trading en direct de la stratégie déclarée (docs/decisions/0002). Aucun argent réel.
 # État (relevés, paris virtuels, résumé) conservé sur la branche `paper`.
-# Coût : ~1 crédit par championnat et par exécution (+2 par règlement) -> ~300-400 crédits/mois.
+# Deux relevés complets par jour (3 crédits chacun) + un passage horaire « close » qui ne
+# consomme des crédits que si un pari ouvert commence dans l'heure (relevé de clôture).
+# Budget visé : < 500 crédits/mois (offre gratuite).
 on:
   schedule:
-    - cron: "17 7,13,19 * * *"
+    - cron: "17 7,16 * * *"   # relevé complet
+    - cron: "47 * * * *"      # clôture des paris imminents
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,6 +29,7 @@ jobs:
     timeout-minutes: 15
     env:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      MODE: ${{ github.event.schedule == '47 * * * *' && 'close' || 'full' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,10 +47,11 @@ jobs:
           fi
 
       - name: Championnats disponibles (gratuit)
+        if: env.MODE == 'full'
         run: mwtrader live-sports --out state/sports.json > state/sports.txt
 
       - name: Relevé, paris virtuels, clôture, règlement
-        run: mwtrader live --state state
+        run: mwtrader live --state state --mode "$MODE"
 
       - name: Sauvegarde de l'état
         if: always()
@@ -55,5 +60,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -qm "Paper trading $(date -u +%FT%H:%MZ)" || echo "rien à enregistrer"
+          git commit -qm "Paper trading ($MODE) $(date -u +%FT%H:%MZ)" || echo "rien à enregistrer"
           git push -q origin HEAD:paper

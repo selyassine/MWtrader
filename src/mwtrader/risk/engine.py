@@ -29,6 +29,7 @@ class RiskLimits(BaseModel):
     max_drawdown_pct: float = Field(0.20, gt=0, le=0.50)
     max_odds: float = Field(5.0, gt=1)
     min_ev: float = Field(0.03, ge=0)
+    max_ev: float = Field(0.15, gt=0)            # au-delà : cote probablement erronée ou périmée
     min_stake: float = Field(1.0, ge=0)          # en unités monétaires
     max_model_divergence: float = Field(0.08, ge=0)
 
@@ -100,6 +101,8 @@ class RiskEngine:
         for i, q in enumerate(req.quotes):
             if evs[i] < L.min_ev:
                 per_reasons[i].append("ev_insuffisante")
+            if evs[i] > L.max_ev:
+                per_reasons[i].append("ev_suspecte")
             if q.odds > L.max_odds:
                 per_reasons[i].append("cote_trop_haute")
             if (q.reference_probability is not None

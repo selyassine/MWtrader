@@ -38,7 +38,7 @@ Chaque backtest écrit `report.html`, `results.json`, `bets.csv` et `equity.csv`
 
 ## Paper trading en direct
 
-Le workflow `Paper trading` tourne 3 fois par jour sur GitHub (7 h 17, 13 h 17, 19 h 17 UTC). Il applique la stratégie déclarée dans `docs/decisions/0002` avec The Odds API (secret `ODDS_API_KEY`) : relevé des cotes Pinnacle et des bookmakers grand public, paris **virtuels** via le Risk Engine, CLV à la clôture, règlement avec les scores. Résultats sur la branche `paper` (`summary.md`, `bets.csv`, `snapshots.csv`).
+Le workflow `Paper trading` fait un relevé complet 2 fois par jour (7 h 17 et 16 h 17 UTC) et passe chaque heure pour relever la cote de clôture des paris dont le match commence dans l'heure. Seuls les bookmakers de la liste blanche sont joués (`DEFAULT_BOOKS` dans `live/runner.py`, ou variable `MWTRADER_BOOKS`) ; une cote de plus d'une heure ou une EV supérieure à 15 % est rejetée ; un pari non réglé 3 jours après le match est annulé. Il applique la stratégie déclarée dans `docs/decisions/0002` avec The Odds API (secret `ODDS_API_KEY`) : relevé des cotes Pinnacle et des bookmakers grand public, paris **virtuels** via le Risk Engine, CLV à la clôture, règlement avec les scores. Résultats sur la branche `paper` (`summary.md`, `bets.csv`, `snapshots.csv`).
 
 ```bash
 mwtrader live-sports                 # championnats disponibles
