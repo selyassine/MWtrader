@@ -2,6 +2,7 @@
 
 Schéma de sortie (une ligne par match) :
     date, league, season, home, away, fthg, ftag,
+    hs, as_, hst, ast          tirs et tirs cadrés (domicile / extérieur)
     dec_h, dec_d, dec_a        cotes de DÉCISION 1X2 (avant-match)
     close_h, close_d, close_a  cotes de CLÔTURE 1X2 (évaluation uniquement)
     dec_o25, dec_u25, close_o25, close_u25
@@ -73,6 +74,8 @@ def load_csv(path: str | Path, season: str | None = None, league: str | None = N
         "fthg": pd.to_numeric(raw["FTHG"], errors="coerce"),
         "ftag": pd.to_numeric(raw["FTAG"], errors="coerce"),
     })
+    for out_col, src in {"hs": "HS", "as_": "AS", "hst": "HST", "ast": "AST"}.items():
+        df[out_col] = pd.to_numeric(raw[src], errors="coerce") if src in raw.columns else np.nan
     for out_col, cands in {**DECISION_PREF, **CLOSING_PREF}.items():
         df[out_col] = _first_available(raw, cands)
     df["source_file"] = path.name
@@ -98,5 +101,5 @@ def load_dir(directory: str | Path, leagues: list[str] | None = None) -> pd.Data
 
 def quality_report(df: pd.DataFrame) -> pd.DataFrame:
     """Taux de remplissage par ligue et saison."""
-    cols = ["fthg", "dec_h", "close_h", "dec_o25", "close_o25"]
+    cols = ["fthg", "hst", "dec_h", "close_h", "dec_o25", "close_o25"]
     return df.groupby(["league", "season"])[cols].apply(lambda g: g.notna().mean()).round(3)

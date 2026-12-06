@@ -133,3 +133,34 @@ def _fmt(v) -> str:
     if isinstance(v, float):
         return f"{v:.4f}" if abs(v) < 100 else f"{v:,.2f}"
     return str(v)
+
+
+def write_summary(results: dict[str, dict], out_dir: str | Path) -> Path:
+    """Tableau comparatif des modèles (Markdown + JSON)."""
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    head = ("| Modèle | Log-loss modèle | Log-loss marché (clôture) | Écart | p (modèle meilleur) "
+            "| ECE | Paris | ROI | IC 95 % ROI | CLV moyen | Capital final |")
+    lines = [head, "|" + " --- |" * 11]
+    for name, r in results.items():
+        vs = r.get("vs_close", {})
+        dm = vs.get("diebold_mariano", {})
+        bet = r.get("betting", {})
+        n = sum(m.get("n_bets", 0) for m in bet.get("by_market", {}).values())
+        staked = sum(m.get("staked", 0) for m in bet.get("by_market", {}).values())
+        profit = sum(m.get("profit", 0) for m in bet.get("by_market", {}).values())
+        roi = profit / staked if staked else float("nan")
+        ci = bet.get("by_market", {}).get("1x2", {})
+        clv_v = bet.get("clv_1x2", {}).get("mean_log_clv", float("nan"))
+        lines.append(
+            f"| {name} | {r['model_1x2']['log_loss']:.4f} | {vs.get('log_loss_market', float('nan')):.4f} "
+            f"| {dm.get('mean_diff', float('nan')):+.4f} | {dm.get('p_model_better', float('nan')):.3g} "
+            f"| {r['model_1x2']['ece']:.4f} | {n} | {roi:+.1%} "
+            f"| [{ci.get('ci_low', float('nan')):+.1%} ; {ci.get('ci_high', float('nan')):+.1%}] (1X2) "
+            f"| {clv_v:+.3f} | {bet.get('final_bankroll', float('nan')):.0f} |")
+    text = ("# Comparaison des modèles\n\nÉcart = log-loss modèle − log-loss marché ; négatif = le modèle "
+            "fait mieux que le marché.\n\n" + "\n".join(lines) + "\n")
+    (out / "summary.json").write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
+    path = out / "summary.md"
+    path.write_text(text, encoding="utf-8")
+    return path

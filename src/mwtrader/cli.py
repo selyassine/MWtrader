@@ -2,7 +2,8 @@
 
     mwtrader demo                         backtest sur un championnat synthétique
     mwtrader quality --data-dir data/raw  taux de remplissage des CSV
-    mwtrader backtest --data-dir data/raw --start 2022-07-01 --end 2024-06-30
+    mwtrader backtest --data-dir data/raw --start 2022-07-01 --end 2024-06-30 --model shots
+    mwtrader compare --data-dir data/raw --start 2022-07-01 --end 2024-06-30   # tous les modèles
     mwtrader predict --data-dir data/raw --league E0 --home Arsenal --away Chelsea
 """
 from __future__ import annotations
@@ -14,20 +15,23 @@ import pandas as pd
 
 from mwtrader.backtest.walk_forward import BacktestConfig, predict_walk_forward, simulate_bets
 from mwtrader.data.loader import load_dir, quality_report
-from mwtrader.evaluation.report import evaluate, verdict, write_report
+from mwtrader.evaluation.report import evaluate, verdict, write_report, write_summary
 from mwtrader.models.dixon_coles import DixonColes
+from mwtrader.models.predictors import MODELS
 
 
-def _run(df: pd.DataFrame, start: str, end: str | None, out: str, cfg: BacktestConfig) -> None:
-    print(f"Prédictions walk-forward de {start} à {end or 'la fin'}…")
+def _run(df: pd.DataFrame, start: str, end: str | None, out: str, cfg: BacktestConfig) -> dict:
+    print(f"[{cfg.model}] Prédictions walk-forward de {start} à {end or 'la fin'}…")
     preds = predict_walk_forward(df, start, end, cfg)
     print(f"  {len(preds)} matchs prédits. Simulation des mises…")
     bets, equity = simulate_bets(preds, cfg)
     res = evaluate(preds, bets, equity)
+    res["model"] = cfg.model
     path = write_report(res, bets, equity, out)
     print(f"  {len(bets)} paris simulés. Capital final : {equity['bankroll'].iloc[-1]:.2f}")
     print(f"Verdict : {verdict(res)}")
     print(f"Rapport : {path}")
+    return res
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -51,6 +55,17 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--out", default="reports/backtest")
     b.add_argument("--bankroll", type=float, default=1000.0)
     b.add_argument("--no-rho", action="store_true", help="Poisson indépendant (référence)")
+    b.add_argument("--model", choices=MODELS, default="dc")
+    b.add_argument("--skip-first-days", type=int, default=0, help="pas de pari en début de saison")
+
+    c = sub.add_parser("compare", help="Backtest de tous les modèles et tableau comparatif")
+    c.add_argument("--data-dir", default="data/raw")
+    c.add_argument("--leagues", nargs="*", default=None)
+    c.add_argument("--start", required=True)
+    c.add_argument("--end", default=None)
+    c.add_argument("--out", default="reports/compare")
+    c.add_argument("--models", nargs="*", choices=MODELS, default=list(MODELS))
+    c.add_argument("--skip-first-days", type=int, default=0)
 
     p = sub.add_parser("predict", help="Probabilités pour un match à venir")
     p.add_argument("--data-dir", default="data/raw")
@@ -69,8 +84,16 @@ def main(argv: list[str] | None = None) -> int:
         print(quality_report(load_dir(a.data_dir)).to_string())
     elif a.cmd == "backtest":
         df = load_dir(a.data_dir, a.leagues)
-        cfg = BacktestConfig(initial_bankroll=a.bankroll, fit_rho=not a.no_rho)
+        cfg = BacktestConfig(initial_bankroll=a.bankroll, fit_rho=not a.no_rho, model=a.model,
+                             skip_first_days=a.skip_first_days)
         _run(df, a.start, a.end, a.out, cfg)
+    elif a.cmd == "compare":
+        df = load_dir(a.data_dir, a.leagues)
+        results = {m: _run(df, a.start, a.end, f"{a.out}/{m}",
+                           BacktestConfig(model=m, skip_first_days=a.skip_first_days)) for m in a.models}
+        path = write_summary(results, a.out)
+        print(f"Tableau comparatif : {path}")
+        print(path.read_text(encoding="utf-8"))
     elif a.cmd == "predict":
         df = load_dir(a.data_dir, [a.league])
         ref = df["date"].max() + pd.Timedelta(days=1)

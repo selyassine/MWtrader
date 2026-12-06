@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from mwtrader.backtest.ledger import Ledger
-from mwtrader.models.dixon_coles import DixonColes
+from mwtrader.models.predictors import Predictor, make_predictor
 from mwtrader.risk.engine import Decision, MarketRequest, OutcomeQuote, PortfolioState, RiskEngine, RiskLimits
 
 PROB_COLS = ["p_home", "p_draw", "p_away", "p_over25", "p_under25"]
@@ -27,6 +27,8 @@ class BacktestConfig:
     min_train_matches: int = 250
     xi: float = 0.0018
     fit_rho: bool = True
+    model: str = "dc"                 # dc, shots, elo, blend
+    skip_first_days: int = 0          # pas de pari en début de saison (0 = désactivé)
     initial_bankroll: float = 1000.0
     markets: tuple[str, ...] = ("1x2", "ou25")
     limits: RiskLimits = field(default_factory=RiskLimits)
@@ -42,8 +44,10 @@ def predict_walk_forward(df: pd.DataFrame, start: str | pd.Timestamp, end: str |
         target = lg[(lg["date"] >= start) & (lg["date"] <= end)]
         if target.empty:
             continue
+        predictor: Predictor = make_predictor(cfg.model, cfg.xi, cfg.fit_rho)
+        lg = predictor.prepare(lg)
+        target = lg.loc[target.index]
         block_starts = pd.date_range(start, end + pd.Timedelta(days=cfg.refit_days), freq=f"{cfg.refit_days}D")
-        model: DixonColes | None = None
         for b0, b1 in pairwise(block_starts):
             block = target[(target["date"] >= b0) & (target["date"] < b1)]
             if block.empty:
@@ -51,9 +55,9 @@ def predict_walk_forward(df: pd.DataFrame, start: str | pd.Timestamp, end: str |
             train = lg[(lg["date"] < b0) & (lg["date"] >= b0 - pd.Timedelta(days=cfg.window_days))]
             if len(train) < cfg.min_train_matches:
                 continue
-            model = DixonColes(xi=cfg.xi, fit_rho=cfg.fit_rho).fit(train, ref_date=b0, warm_start=model)
-            for idx, row in block.iterrows():
-                pred = model.predict(row["home"], row["away"])
+            predictor.fit(train, b0)
+            for idx, row in lg.loc[block.index].iterrows():
+                pred = predictor.predict(row)
                 if pred is not None:
                     out.append({"idx": idx, **pred})
     if not out:
@@ -71,12 +75,15 @@ def _markets(row: pd.Series, cfg: BacktestConfig) -> list[tuple[str, list[tuple[
         v = np.array([row[c] for c in cols], dtype=float)
         return bool(np.isfinite(v).all() and (v > 1.0).all())
 
-    if "1x2" in cfg.markets and valid("dec_h", "dec_d", "dec_a"):
+    def has_probs(*cols: str) -> bool:  # ex. le modèle Elo ne prédit pas l'O/U
+        return bool(np.isfinite(np.array([row[c] for c in cols], dtype=float)).all())
+
+    if "1x2" in cfg.markets and valid("dec_h", "dec_d", "dec_a") and has_probs("p_home", "p_draw", "p_away"):
         win = "H" if hg > ag else "D" if hg == ag else "A"
         res.append(("1x2", [("H", row["p_home"], row["dec_h"], int(win == "H")),
                             ("D", row["p_draw"], row["dec_d"], int(win == "D")),
                             ("A", row["p_away"], row["dec_a"], int(win == "A"))]))
-    if "ou25" in cfg.markets and valid("dec_o25", "dec_u25"):
+    if "ou25" in cfg.markets and valid("dec_o25", "dec_u25") and has_probs("p_over25", "p_under25"):
         over = int(hg + ag > 2)
         res.append(("ou25", [("O", row["p_over25"], row["dec_o25"], over),
                              ("U", row["p_under25"], row["dec_u25"], 1 - over)]))
@@ -92,12 +99,19 @@ def simulate_bets(preds: pd.DataFrame, cfg: BacktestConfig) -> tuple[pd.DataFram
     peak = cfg.initial_bankroll
     bets, equity = [], []
 
-    for day, games in preds.dropna(subset=["fthg", "ftag"]).groupby("date"):
+    played = preds.dropna(subset=["fthg", "ftag"])
+    if cfg.skip_first_days > 0:
+        season_start = played.groupby(["league", "season"])["date"].transform("min")
+        played = played.assign(_bettable=(played["date"] - season_start).dt.days >= cfg.skip_first_days)
+    else:
+        played = played.assign(_bettable=True)
+
+    for day, games in played.groupby("date"):
         ts = day.to_pydatetime()
         day_start = ledger.balance
         open_exp = 0.0
         pending = []
-        for idx, row in games.iterrows():
+        for idx, row in games[games["_bettable"]].iterrows():
             for market, quotes in _markets(row, cfg):
                 req = MarketRequest(
                     event_id=str(idx), market=market,

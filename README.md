@@ -10,7 +10,7 @@ L'Alpha répond à une seule question : **le modèle bat-il le marché de clôtu
 python -m venv .venv
 source .venv/bin/activate          # Windows : .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest -q                          # 36 tests
+pytest -q                          # 48 tests
 ```
 
 ## Utilisation
@@ -27,7 +27,10 @@ mwtrader quality                       # taux de remplissage des cotes par saiso
 # 3. Backtest (période de validation)
 mwtrader backtest --start 2022-07-01 --end 2024-06-30 --out reports/validation
 
-# 4. Probabilités pour un match
+# 4. Comparer tous les modèles (dc, shots, elo, blend) -> summary.md
+mwtrader compare --start 2022-07-01 --end 2024-06-30 --out reports/compare
+
+# 5. Probabilités pour un match
 mwtrader predict --league E0 --home Arsenal --away Chelsea
 ```
 
@@ -39,13 +42,22 @@ Chaque backtest écrit `report.html`, `results.json`, `bets.csv` et `equity.csv`
 src/mwtrader/
 ├── data/          loader.py (football-data), synthetic.py (championnat simulé)
 ├── market/        devig.py (Shin, proportionnel, puissance), ev.py (EV, CLV)
-├── models/        dixon_coles.py (gradient analytique), elo.py
+├── models/        dixon_coles.py (gradient analytique), elo.py, predictors.py (dc, shots, elo, blend)
 ├── risk/          kelly.py (simple et 1X2 simultané), engine.py (Risk Engine)
 ├── backtest/      walk_forward.py, ledger.py (registre immuable)
 ├── evaluation/    metrics.py (log-loss, Brier, ECE, Diebold-Mariano, bootstrap, Holm), report.py
 ├── execution/     base.py (interface + garde-fou argent réel), paper.py
 └── cli.py
 ```
+
+## Modèles
+
+| Nom | Principe |
+| --- | --- |
+| `dc` | Dixon-Coles sur les buts, pondéré dans le temps |
+| `shots` | Dixon-Coles sur des pseudo-buts : 0,3 × buts + 0,7 × k × tirs cadrés (k = taux de conversion du championnat) |
+| `elo` | Logit ordonné sur l'écart d'Elo d'avant-match (1X2 seulement) |
+| `blend` | Moyenne géométrique des trois pour le 1X2 |
 
 ## Règles du moteur
 

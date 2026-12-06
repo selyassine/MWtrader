@@ -58,7 +58,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          mwtrader backtest --start "$START" --end "$END" --out reports/validation 2>&1 | tee reports/validation/run.log
+          mwtrader compare --start "$START" --end "$END" --out reports/validation 2>&1 | tee reports/validation/run.log
 
       - uses: actions/upload-artifact@v4
         if: always()

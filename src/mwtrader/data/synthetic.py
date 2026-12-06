@@ -46,6 +46,7 @@ def make_league(n_teams: int = 20, n_seasons: int = 4, seed: int = 0, margin: fl
             do, co = quote(pou, decision_noise), quote(pou, closing_noise)
             rows.append({"date": day, "league": league, "season": f"S{s}", "home": teams[i], "away": teams[j],
                          "fthg": hg, "ftag": ag,
+                         "hst": hg + rng.poisson(2.2 * lam), "ast": ag + rng.poisson(2.2 * mu),
                          "dec_h": d[0], "dec_d": d[1], "dec_a": d[2],
                          "close_h": c[0], "close_d": c[1], "close_a": c[2],
                          "dec_o25": do[0], "dec_u25": do[1], "close_o25": co[0], "close_u25": co[1],
