@@ -1,0 +1,50 @@
+name: Diagnostic calibration
+
+# Vérifie la calibration des probabilités Pinnacle sans marge sur tous les matchs.
+# Résultats sur la branche `reports-diag`.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/diagnostic_calibration.py"
+      - ".github/workflows/diagnostic.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Cache des données
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: football-data-${{ hashFiles('scripts/download_data.py') }}-v2
+      - run: python scripts/download_data.py > download.log 2>&1
+      - name: Diagnostic
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/diagnostic_calibration.py --out reports/diag 2>&1 | tee reports-diag.log
+      - name: Publication
+        if: always()
+        run: |
+          mkdir -p reports/diag && cp reports-diag.log reports/diag/run.log || true
+          cp -r reports/diag /tmp/diag
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan reports-diag
+          git rm -rq --cached .
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/diag/. .
+          git add .
+          git commit -qm "Diagnostic de calibration ($(date -u +%F))"
+          git push -f origin reports-diag
