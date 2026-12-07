@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from mwtrader.live.runner import BET_COLS, INITIAL_BANKROLL, _load, portfolio_state
+from mwtrader.live.runner import BET_COLS, INITIAL_BANKROLL, SNAP_COLS, _load, portfolio_state
 
 OUTCOME = {"H": "Domicile", "D": "Nul", "A": "Extérieur"}
 STATUS = {"open": "Ouvert", "won": "Gagné", "lost": "Perdu", "void": "Annulé"}
@@ -68,9 +68,37 @@ def _line_chart(xs: list[str], ys: list[float], ref: float | None, label: str, p
             f"<text x='{w - pr}' y='{h - 8}' class='tick' text-anchor='end'>{_e(xs[-1])}</text></svg>")
 
 
+def opportunity_lifetime(bets: pd.DataFrame, snaps: pd.DataFrame) -> dict:
+    """Durée de vie des opportunités : la cote jouée (ou mieux) est-elle encore proposée
+    par un bookmaker de la liste blanche aux relevés suivants, avant le coup d'envoi ?"""
+    out = {"followed": 0, "still_next": None, "still_kickoff": None, "median_gone_h": None}
+    if bets.empty or snaps.empty:
+        return out
+    snaps = snaps.assign(_t=pd.to_datetime(snaps["captured_at"], utc=True, format="ISO8601"))
+    next_ok, kick_ok, gone_after = [], [], []
+    for b in bets.itertuples():
+        placed = pd.to_datetime(b.placed_at, utc=True, format="ISO8601")
+        kick = pd.to_datetime(b.commence_time, utc=True, format="ISO8601")
+        later = snaps[(snaps["event_id"].astype(str) == str(b.event_id)) & (snaps["_t"] > placed)
+                      & (snaps["_t"] < kick)].sort_values("_t")
+        if later.empty:
+            continue
+        avail = (pd.to_numeric(later[f"soft_{b.outcome.lower()}"], errors="coerce") >= b.odds - 1e-9).to_numpy()
+        next_ok.append(bool(avail[0]))
+        kick_ok.append(bool(avail[-1]))
+        if not avail.all():
+            first_gone = later["_t"].iloc[int(np.argmin(avail))]
+            gone_after.append((first_gone - placed).total_seconds() / 3600)
+    if next_ok:
+        out.update(followed=len(next_ok), still_next=float(np.mean(next_ok)), still_kickoff=float(np.mean(kick_ok)),
+                   median_gone_h=float(np.median(gone_after)) if gone_after else None)
+    return out
+
+
 def build(state_dir: str | Path, out: str | Path | None = None) -> Path:
     state = Path(state_dir)
     bets = _load(state / "bets.csv", BET_COLS)
+    snaps = _load(state / "snapshots.csv", SNAP_COLS)
     runs = []
     if (state / "runs.jsonl").exists():
         runs = [json.loads(line) for line in (state / "runs.jsonl").read_text(encoding="utf-8").splitlines() if line]
@@ -145,6 +173,15 @@ def build(state_dir: str | Path, out: str | Path | None = None) -> Path:
                         f"<td class='num'>{prof.get(k, 0):+.2f}</td></tr>")
         return "".join(rows)
 
+    life = opportunity_lifetime(valid, snaps)
+    if life["followed"]:
+        gone = "—" if life["median_gone_h"] is None else f"{life['median_gone_h']:.1f} h"
+        life_html = (f"<table><tbody><tr><td>Paris suivis après le pari</td><td class='num'>{life['followed']}</td></tr>"
+                     f"<tr><td>Cote encore disponible au relevé suivant</td><td class='num'>{life['still_next']:.0%}</td></tr>"
+                     f"<tr><td>Cote encore disponible au dernier relevé avant le match</td><td class='num'>{life['still_kickoff']:.0%}</td></tr>"
+                     f"<tr><td>Délai médian avant disparition (quand elle disparaît)</td><td class='num'>{gone}</td></tr></tbody></table>")
+    else:
+        life_html = "<p class='empty'>Pas encore de relevé après un pari.</p>"
     errors = "".join(f"<li>{_e(e)}</li>" for e in last_run.get("errors", []))
     leagues = "".join(f"<tr><td>{_e(LEAGUE.get(k, k))}</td><td class='num'>{v['events']}</td>"
                       f"<td class='num'>{v['with_pinnacle']}</td></tr>" for k, v in last_full.get("sports", {}).items())
@@ -189,6 +226,8 @@ ul.err{{color:var(--neg);margin:6px 0 0 18px;padding:0}}footer{{margin-top:32px;
 <div class="card"><div class="small">Capital virtuel après chaque pari réglé</div>{_line_chart(eq_x, eq_y, INITIAL_BANKROLL, "Capital virtuel")}</div>
 <div class="card"><div class="small">CLV moyen cumulé (au-dessus de 0 = on bat la clôture)</div>{_line_chart(clv_x, clv_y, 0.0, "CLV moyen cumulé", pct=True)}</div>
 </section>
+<h2>Disponibilité des opportunités</h2>
+<div class="card"><div class="small">Un humain aurait-il le temps de jouer ? (mesure à la précision des relevés)</div>{life_html}</div>
 <h2>Paris ouverts</h2>
 <div class="card"><table><thead><tr><th>Coup d'envoi</th><th>Match</th><th>Pari</th><th>Bookmaker</th><th class="num">Cote</th><th class="num">EV</th><th class="num">Mise</th><th class="num">CLV</th><th>Statut</th></tr></thead>
 <tbody>{bet_rows(open_bets, False)}</tbody></table></div>

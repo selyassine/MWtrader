@@ -23,10 +23,21 @@ import pandas as pd
 from mwtrader.execution.base import Order
 from mwtrader.execution.paper import PaperExecutionProvider
 from mwtrader.live.odds_api import OddsApiClient, OddsApiError
+from mwtrader.live.settle_fd import FD_CODES, fetch_results, match_result, season_code
 from mwtrader.market.devig import shin
 from mwtrader.risk.engine import Decision, MarketRequest, OutcomeQuote, PortfolioState, RiskEngine, RiskLimits
 
-DEFAULT_SPORTS = ["soccer_england_league2", "soccer_spain_segunda_division", "soccer_france_ligue_two"]
+# 13 championnats, par ordre de priorité (ceux qui ont produit le plus de paris en backtest d'abord).
+# Tous couverts par football-data.co.uk, ce qui permet un règlement gratuit des paris.
+DEFAULT_SPORTS = [
+    "soccer_england_league2", "soccer_spain_segunda_division", "soccer_efl_champ", "soccer_france_ligue_two",
+    "soccer_england_league1", "soccer_greece_super_league", "soccer_italy_serie_b", "soccer_germany_bundesliga2",
+    "soccer_portugal_primeira_liga", "soccer_turkey_super_league", "soccer_belgium_first_div",
+    "soccer_netherlands_eredivisie", "soccer_spl",
+]
+CREDIT_RESERVE = 20          # crédits toujours gardés en réserve
+CLOSE_MIN_CREDITS = 80       # en dessous, pas de relevé de clôture
+SCORES_MIN_CREDITS = 150     # en dessous, pas de scores payants (règlement via football-data uniquement)
 SHARP = "pinnacle"
 # Liste blanche : bookmakers internationaux sans restriction de pays (à adapter à ce qui
 # t'est réellement accessible). Surchargeable par la variable d'environnement MWTRADER_BOOKS.
@@ -34,7 +45,7 @@ DEFAULT_BOOKS = ("onexbet", "marathonbet", "betsson", "sport888", "coolbet", "be
 MAX_QUOTE_AGE = timedelta(minutes=60)  # une cote plus ancienne est jugée périmée
 CLOSE_WINDOW = timedelta(minutes=75)   # mode « close » : matchs qui commencent bientôt
 CLOSE_REFRESH = timedelta(minutes=40)  # pas de nouveau relevé si le dernier est plus récent
-VOID_AFTER = timedelta(days=3)         # au-delà, un pari non réglé est annulé (match reporté)
+VOID_AFTER = timedelta(days=7)         # au-delà, un pari non réglé est annulé (match reporté)
 INITIAL_BANKROLL = 1000.0
 MIN_LEAD = timedelta(minutes=15)       # pas de pari à moins de 15 min du coup d'envoi
 SETTLE_AFTER = timedelta(hours=2, minutes=30)
@@ -129,6 +140,21 @@ def portfolio_state(bets: pd.DataFrame, now: datetime) -> PortfolioState:
 
 
 # ------------------------------------------------------------------ run
+def last_credits(state: Path) -> int | None:
+    """Crédits restants lors de la dernière exécution (None si inconnu)."""
+    path = state / "runs.jsonl"
+    if not path.exists():
+        return None
+    for line in reversed(path.read_text(encoding="utf-8").splitlines()):
+        value = json.loads(line).get("credits_remaining") if line.strip() else None
+        if value not in (None, ""):
+            try:
+                return int(float(value))
+            except ValueError:
+                return None
+    return None
+
+
 def sports_to_close(bets: pd.DataFrame, snaps: pd.DataFrame, now: datetime) -> list[str]:
     """Championnats ayant un pari ouvert dont le match commence bientôt et sans relevé récent."""
     if bets.empty:
@@ -146,7 +172,7 @@ def sports_to_close(bets: pd.DataFrame, snaps: pd.DataFrame, now: datetime) -> l
 
 def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiClient | None = None,
         now: datetime | None = None, place_bets: bool = True, min_ev: float = 0.02,
-        mode: str = "full") -> dict:
+        mode: str = "full", results_fetcher=fetch_results) -> dict:
     """mode « full » : tous les championnats ; mode « close » : seulement ceux qui ont
     un pari ouvert sur le point de commencer (relevé de clôture, économe en crédits)."""
     state = Path(state_dir)
@@ -159,8 +185,17 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
 
     snaps = _load(state / "snapshots.csv", SNAP_COLS)
     bets = _load(state / "bets.csv", BET_COLS)
+    credits = last_credits(state)
+    log["credits_before"] = credits
     if mode == "close":
         sports = sports_to_close(bets, snaps, now)
+        if credits is not None and credits < CLOSE_MIN_CREDITS:
+            log["skipped"] = f"clôture ignorée : {credits} crédits restants"
+            sports = []
+    elif credits is not None and credits < len(sports) + CREDIT_RESERVE:
+        keep = max(0, credits - CREDIT_RESERVE)
+        log["skipped"] = f"budget : {keep}/{len(sports)} championnats relevés ({credits} crédits)"
+        sports = sports[:keep]
 
     # 1. Relevé des cotes
     books = allowed_books()
@@ -236,11 +271,42 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
         bets.loc[i, ["close_fair_prob", "close_captured_at", "clv"]] = [pc, last["captured_at"],
                                                                        float(np.log(b["odds"] * pc))]
 
-    # 4. Règlement
+    # 4. Règlement : d'abord football-data (gratuit), puis scores The Odds API si le budget le permet
     due = bets[(bets["status"] == "open")
                & (_utc(bets["commence_time"]) < _utc1(now - SETTLE_AFTER))]
     settled = 0
-    for sport in sorted(due["sport"].unique()):
+
+    def settle(i: int, b: pd.Series, hg: int, ag: int, source: str) -> None:
+        result = "H" if hg > ag else "D" if hg == ag else "A"
+        won = result == b["outcome"]
+        bets.loc[i, ["status", "profit", "settled_at"]] = [
+            "won" if won else "lost", float(b["stake"] * (b["odds"] - 1) if won else -b["stake"]), stamp]
+        log.setdefault("settled_by", {}).setdefault(source, 0)
+        log["settled_by"][source] += 1
+
+    cache: dict[tuple[str, str], pd.DataFrame | None] = {}
+    for i, b in due.iterrows():
+        code = FD_CODES.get(b["sport"])
+        if not code:
+            continue
+        kickoff = _utc1(b["commence_time"])
+        key = (code, season_code(kickoff))
+        if key not in cache:
+            try:
+                cache[key] = results_fetcher(*key)
+            except Exception as exc:  # réseau, fichier absent
+                log["errors"].append(f"football-data {key}: {exc}")
+                cache[key] = None
+        if cache[key] is None:
+            continue
+        score = match_result(cache[key], b["home"], b["away"], kickoff)
+        if score:
+            settle(i, b, *score, "football-data")
+            settled += 1
+
+    due = bets[(bets["status"] == "open") & (_utc(bets["commence_time"]) < _utc1(now - SETTLE_AFTER))]
+    budget_ok = credits is None or credits >= SCORES_MIN_CREDITS
+    for sport in sorted(due["sport"].unique()) if budget_ok else []:
         try:
             scores = {s["id"]: s for s in client.scores(sport) if s.get("completed")}
         except OddsApiError as exc:
@@ -254,10 +320,7 @@ def run(state_dir: str | Path, sports: list[str] | None = None, client: OddsApiC
             hg, ag = goals.get(b["home"]), goals.get(b["away"])
             if hg is None or ag is None:
                 continue
-            result = "H" if hg > ag else "D" if hg == ag else "A"
-            won = result == b["outcome"]
-            bets.loc[i, ["status", "profit", "settled_at"]] = [
-                "won" if won else "lost", float(b["stake"] * (b["odds"] - 1) if won else -b["stake"]), stamp]
+            settle(i, b, hg, ag, "odds-api")
             settled += 1
     # Pari toujours ouvert longtemps après le match (reporté, annulé, score introuvable) : annulé
     stale = (bets["status"] == "open") & (_utc(bets["commence_time"]) < _utc1(now - VOID_AFTER))

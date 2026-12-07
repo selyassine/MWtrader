@@ -103,7 +103,7 @@ def test_close_mode_skips_when_nothing_soon(tmp_path):
 def test_unsettled_bet_is_voided(tmp_path):
     kickoff = NOW + timedelta(hours=6)
     run(tmp_path, ["s"], FakeClient([event("e6", kickoff)]), now=NOW)
-    log = run(tmp_path, ["s"], FakeClient([], []), now=kickoff + timedelta(days=4), mode="close")
+    log = run(tmp_path, ["s"], FakeClient([], []), now=kickoff + timedelta(days=8), mode="close")
     bets = pd.read_csv(tmp_path / "bets.csv")
     assert log["bets_voided"] == 1 and bets.loc[0, "status"] == "void" and bets.loc[0, "profit"] == 0
 
@@ -129,3 +129,48 @@ def test_dashboard_builds(tmp_path):
     page = build(tmp_path).read_text(encoding="utf-8")
     assert "MWtrader" in page and "Home FC – Away FC" in page
     assert (tmp_path / "manifest.json").exists()
+
+
+def test_settlement_via_football_data(tmp_path):
+    from mwtrader.live.settle_fd import match_result, similarity
+    kickoff = NOW + timedelta(hours=6)
+    ev = event("f1", kickoff)
+    ev["home_team"], ev["away_team"] = "Pau FC", "Saint Etienne"
+    for bk in ev["bookmakers"]:
+        names = ["Pau FC", "Draw", "Saint Etienne"]
+        for o, n in zip(bk["markets"][0]["outcomes"], names, strict=True):
+            o["name"] = n
+    run(tmp_path, ["soccer_france_ligue_two"], FakeClient([ev]), now=NOW)
+
+    def fake_fd(code, season):
+        assert code == "F2" and season == "2627"
+        return pd.DataFrame({"date": [pd.Timestamp("2026-12-06")], "home": ["Pau"], "away": ["St Etienne"],
+                             "fthg": [1], "ftag": [1]})
+
+    log = run(tmp_path, ["soccer_france_ligue_two"], FakeClient([]), now=kickoff + timedelta(hours=3),
+              mode="close", results_fetcher=fake_fd)
+    bets = pd.read_csv(tmp_path / "bets.csv")
+    assert log["settled_by"] == {"football-data": 1}
+    assert bets.loc[0, "status"] in {"won", "lost"}
+    assert similarity("Saint Etienne", "St Etienne") > 0.6
+    assert match_result(fake_fd("F2", "2627"), "Real Madrid", "Barcelona", pd.Timestamp("2026-12-06", tz="UTC")) is None
+
+
+def test_credit_guard_limits_sports(tmp_path):
+    (tmp_path / "runs.jsonl").write_text('{"credits_remaining": "23"}\n', encoding="utf-8")
+    log = run(tmp_path, ["a", "b", "c", "d", "e"], FakeClient([event("g1", NOW + timedelta(days=1))]), now=NOW)
+    assert list(log["sports"]) == ["a", "b", "c"]  # 23 - 20 de réserve = 3 championnats
+    (tmp_path / "runs.jsonl").write_text('{"credits_remaining": "50"}\n', encoding="utf-8")
+    log = run(tmp_path, ["a"], FakeClient([]), now=NOW, mode="close")
+    assert log["sports"] == {}
+
+
+def test_opportunity_lifetime():
+    from mwtrader.live.dashboard import opportunity_lifetime
+    bets = pd.DataFrame([{"event_id": "e", "outcome": "H", "odds": 2.30, "placed_at": "2026-12-06T09:00:00Z",
+                          "commence_time": "2026-12-06T20:00:00Z"}])
+    snaps = pd.DataFrame({"event_id": ["e", "e", "e"], "soft_h": [2.30, 2.35, 2.10],
+                          "captured_at": ["2026-12-06T09:00:00Z", "2026-12-06T12:00:00Z", "2026-12-06T18:00:00Z"]})
+    life = opportunity_lifetime(bets, snaps)
+    assert life["followed"] == 1 and life["still_next"] == 1.0 and life["still_kickoff"] == 0.0
+    assert life["median_gone_h"] == 9.0

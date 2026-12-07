@@ -2,12 +2,13 @@ name: Paper trading
 
 # Paper trading en direct de la stratégie déclarée (docs/decisions/0002). Aucun argent réel.
 # État (relevés, paris virtuels, résumé) conservé sur la branche `paper`.
-# Deux relevés complets par jour (3 crédits chacun) + un passage horaire « close » qui ne
-# consomme des crédits que si un pari ouvert commence dans l'heure (relevé de clôture).
-# Budget visé : < 500 crédits/mois (offre gratuite).
+# Un relevé complet par jour sur 13 championnats (~13 crédits) + un passage horaire « close »
+# qui ne consomme des crédits que si un pari ouvert commence dans l'heure (relevé de clôture).
+# Règlement gratuit via football-data.co.uk. Budget : < 500 crédits/mois (offre gratuite),
+# avec garde-fou automatique sur les crédits restants.
 on:
   schedule:
-    - cron: "17 7,16 * * *"   # relevé complet
+    - cron: "17 9 * * *"      # relevé complet
     - cron: "47 * * * *"      # clôture des paris imminents
   workflow_dispatch:
   push:
