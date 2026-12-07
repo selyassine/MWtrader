@@ -2,14 +2,12 @@ soccer_argentina_primera_division             Primera División - Argentina
 soccer_australia_aleague                      A-League
 soccer_austria_bundesliga                     Austrian Football Bundesliga
 soccer_belgium_first_div                      Belgium First Div
-soccer_denmark_superliga                      Denmark Superliga
 soccer_efl_champ                              Championship
 soccer_england_efl_cup                        EFL Cup
 soccer_england_efl_trophy                     EFL Trophy
 soccer_england_league1                        League 1
 soccer_england_league2                        League 2
 soccer_epl                                    EPL
-soccer_fa_cup                                 FA Cup
 soccer_france_coupe_de_france                 Coupe de France
 soccer_france_ligue_one                       Ligue 1 - France
 soccer_france_ligue_two                       Ligue 2 - France

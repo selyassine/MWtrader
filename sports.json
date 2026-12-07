@@ -32,14 +32,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_denmark_superliga",
-    "group": "Soccer",
-    "title": "Denmark Superliga",
-    "description": "Danish Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_efl_champ",
     "group": "Soccer",
     "title": "Championship",
@@ -84,14 +76,6 @@
     "group": "Soccer",
     "title": "EPL",
     "description": "English Premier League",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_fa_cup",
-    "group": "Soccer",
-    "title": "FA Cup",
-    "description": "Football Association Challenge Cup",
     "active": true,
     "has_outrights": false
   },
