@@ -1,0 +1,620 @@
+ok   E0_1213.csv
+ok   E0_1314.csv
+ok   E0_1415.csv
+ok   E0_1516.csv
+ok   E0_1617.csv
+ok   E0_1718.csv
+ok   E0_1819.csv
+ok   E0_1920.csv
+ok   E0_2021.csv
+ok   E0_2122.csv
+ok   E0_2223.csv
+ok   E0_2324.csv
+ok   E0_2425.csv
+ok   E0_2526.csv
+ok   SP1_1213.csv
+ok   SP1_1314.csv
+ok   SP1_1415.csv
+ok   SP1_1516.csv
+ok   SP1_1617.csv
+ok   SP1_1718.csv
+ok   SP1_1819.csv
+ok   SP1_1920.csv
+ok   SP1_2021.csv
+ok   SP1_2122.csv
+ok   SP1_2223.csv
+ok   SP1_2324.csv
+ok   SP1_2425.csv
+ok   SP1_2526.csv
+ok   I1_1213.csv
+ok   I1_1314.csv
+ok   I1_1415.csv
+ok   I1_1516.csv
+ok   I1_1617.csv
+ok   I1_1718.csv
+ok   I1_1819.csv
+ok   I1_1920.csv
+ok   I1_2021.csv
+ok   I1_2122.csv
+ok   I1_2223.csv
+ok   I1_2324.csv
+ok   I1_2425.csv
+ok   I1_2526.csv
+ok   D1_1213.csv
+ok   D1_1314.csv
+ok   D1_1415.csv
+ok   D1_1516.csv
+ok   D1_1617.csv
+ok   D1_1718.csv
+ok   D1_1819.csv
+ok   D1_1920.csv
+ok   D1_2021.csv
+ok   D1_2122.csv
+ok   D1_2223.csv
+ok   D1_2324.csv
+ok   D1_2425.csv
+ok   D1_2526.csv
+ok   F1_1213.csv
+ok   F1_1314.csv
+ok   F1_1415.csv
+ok   F1_1516.csv
+ok   F1_1617.csv
+ok   F1_1718.csv
+ok   F1_1819.csv
+ok   F1_1920.csv
+ok   F1_2021.csv
+ok   F1_2122.csv
+ok   F1_2223.csv
+ok   F1_2324.csv
+ok   F1_2425.csv
+ok   F1_2526.csv
+ok   E1_1213.csv
+ok   E1_1314.csv
+ok   E1_1415.csv
+ok   E1_1516.csv
+ok   E1_1617.csv
+ok   E1_1718.csv
+ok   E1_1819.csv
+ok   E1_1920.csv
+ok   E1_2021.csv
+ok   E1_2122.csv
+ok   E1_2223.csv
+ok   E1_2324.csv
+ok   E1_2425.csv
+ok   E1_2526.csv
+ok   E2_1213.csv
+ok   E2_1314.csv
+ok   E2_1415.csv
+ok   E2_1516.csv
+ok   E2_1617.csv
+ok   E2_1718.csv
+ok   E2_1819.csv
+ok   E2_1920.csv
+ok   E2_2021.csv
+ok   E2_2122.csv
+ok   E2_2223.csv
+ok   E2_2324.csv
+ok   E2_2425.csv
+ok   E2_2526.csv
+ok   E3_1213.csv
+ok   E3_1314.csv
+ok   E3_1415.csv
+ok   E3_1516.csv
+ok   E3_1617.csv
+ok   E3_1718.csv
+ok   E3_1819.csv
+ok   E3_1920.csv
+ok   E3_2021.csv
+ok   E3_2122.csv
+ok   E3_2223.csv
+ok   E3_2324.csv
+ok   E3_2425.csv
+ok   E3_2526.csv
+ok   EC_1213.csv
+ok   EC_1314.csv
+ok   EC_1415.csv
+ok   EC_1516.csv
+ok   EC_1617.csv
+ok   EC_1718.csv
+ok   EC_1819.csv
+ok   EC_1920.csv
+ok   EC_2021.csv
+ok   EC_2122.csv
+ok   EC_2223.csv
+ok   EC_2324.csv
+ok   EC_2425.csv
+ok   EC_2526.csv
+ok   SC0_1213.csv
+ok   SC0_1314.csv
+ok   SC0_1415.csv
+ok   SC0_1516.csv
+ok   SC0_1617.csv
+ok   SC0_1718.csv
+ok   SC0_1819.csv
+ok   SC0_1920.csv
+ok   SC0_2021.csv
+ok   SC0_2122.csv
+ok   SC0_2223.csv
+ok   SC0_2324.csv
+ok   SC0_2425.csv
+ok   SC0_2526.csv
+ok   SC1_1213.csv
+ok   SC1_1314.csv
+ok   SC1_1415.csv
+ok   SC1_1516.csv
+ok   SC1_1617.csv
+ok   SC1_1718.csv
+ok   SC1_1819.csv
+ok   SC1_1920.csv
+ok   SC1_2021.csv
+ok   SC1_2122.csv
+ok   SC1_2223.csv
+ok   SC1_2324.csv
+ok   SC1_2425.csv
+ok   SC1_2526.csv
+ok   SC2_1213.csv
+ok   SC2_1314.csv
+ok   SC2_1415.csv
+ok   SC2_1516.csv
+ok   SC2_1617.csv
+ok   SC2_1718.csv
+ok   SC2_1819.csv
+ok   SC2_1920.csv
+ok   SC2_2021.csv
+ok   SC2_2122.csv
+ok   SC2_2223.csv
+ok   SC2_2324.csv
+ok   SC2_2425.csv
+ok   SC2_2526.csv
+ok   SC3_1213.csv
+ok   SC3_1314.csv
+ok   SC3_1415.csv
+ok   SC3_1516.csv
+ok   SC3_1617.csv
+ok   SC3_1718.csv
+ok   SC3_1819.csv
+ok   SC3_1920.csv
+ok   SC3_2021.csv
+ok   SC3_2122.csv
+ok   SC3_2223.csv
+ok   SC3_2324.csv
+ok   SC3_2425.csv
+ok   SC3_2526.csv
+ok   D2_1213.csv
+ok   D2_1314.csv
+ok   D2_1415.csv
+ok   D2_1516.csv
+ok   D2_1617.csv
+ok   D2_1718.csv
+ok   D2_1819.csv
+ok   D2_1920.csv
+ok   D2_2021.csv
+ok   D2_2122.csv
+ok   D2_2223.csv
+ok   D2_2324.csv
+ok   D2_2425.csv
+ok   D2_2526.csv
+ok   I2_1213.csv
+ok   I2_1314.csv
+ok   I2_1415.csv
+ok   I2_1516.csv
+ok   I2_1617.csv
+ok   I2_1718.csv
+ok   I2_1819.csv
+ok   I2_1920.csv
+ok   I2_2021.csv
+ok   I2_2122.csv
+ok   I2_2223.csv
+ok   I2_2324.csv
+ok   I2_2425.csv
+ok   I2_2526.csv
+ok   SP2_1213.csv
+ok   SP2_1314.csv
+ok   SP2_1415.csv
+ok   SP2_1516.csv
+ok   SP2_1617.csv
+ok   SP2_1718.csv
+ok   SP2_1819.csv
+ok   SP2_1920.csv
+ok   SP2_2021.csv
+ok   SP2_2122.csv
+ok   SP2_2223.csv
+ok   SP2_2324.csv
+ok   SP2_2425.csv
+ok   SP2_2526.csv
+ok   F2_1213.csv
+ok   F2_1314.csv
+ok   F2_1415.csv
+ok   F2_1516.csv
+ok   F2_1617.csv
+ok   F2_1718.csv
+ok   F2_1819.csv
+ok   F2_1920.csv
+ok   F2_2021.csv
+ok   F2_2122.csv
+ok   F2_2223.csv
+ok   F2_2324.csv
+ok   F2_2425.csv
+ok   F2_2526.csv
+ok   N1_1213.csv
+ok   N1_1314.csv
+ok   N1_1415.csv
+ok   N1_1516.csv
+ok   N1_1617.csv
+ok   N1_1718.csv
+ok   N1_1819.csv
+ok   N1_1920.csv
+ok   N1_2021.csv
+ok   N1_2122.csv
+ok   N1_2223.csv
+ok   N1_2324.csv
+ok   N1_2425.csv
+ok   N1_2526.csv
+ok   B1_1213.csv
+ok   B1_1314.csv
+ok   B1_1415.csv
+ok   B1_1516.csv
+ok   B1_1617.csv
+ok   B1_1718.csv
+ok   B1_1819.csv
+ok   B1_1920.csv
+ok   B1_2021.csv
+ok   B1_2122.csv
+ok   B1_2223.csv
+ok   B1_2324.csv
+ok   B1_2425.csv
+ok   B1_2526.csv
+ok   P1_1213.csv
+ok   P1_1314.csv
+ok   P1_1415.csv
+ok   P1_1516.csv
+ok   P1_1617.csv
+ok   P1_1718.csv
+ok   P1_1819.csv
+ok   P1_1920.csv
+ok   P1_2021.csv
+ok   P1_2122.csv
+ok   P1_2223.csv
+ok   P1_2324.csv
+ok   P1_2425.csv
+ok   P1_2526.csv
+ok   T1_1213.csv
+ok   T1_1314.csv
+ok   T1_1415.csv
+ok   T1_1516.csv
+ok   T1_1617.csv
+ok   T1_1718.csv
+ok   T1_1819.csv
+ok   T1_1920.csv
+ok   T1_2021.csv
+ok   T1_2122.csv
+ok   T1_2223.csv
+ok   T1_2324.csv
+ok   T1_2425.csv
+ok   T1_2526.csv
+ok   G1_1213.csv
+ok   G1_1314.csv
+ok   G1_1415.csv
+ok   G1_1516.csv
+ok   G1_1617.csv
+ok   G1_1718.csv
+ok   G1_1819.csv
+ok   G1_1920.csv
+ok   G1_2021.csv
+ok   G1_2122.csv
+ok   G1_2223.csv
+ok   G1_2324.csv
+ok   G1_2425.csv
+ok   G1_2526.csv
+total 38616
+drwxr-xr-x 2 runner runner  12288 Dec  7 05:56 .
+drwxr-xr-x 3 runner runner   4096 Dec  7 05:46 ..
+-rw-r--r-- 1 runner runner      0 Dec  7 05:46 .gitkeep
+-rw-r--r-- 1 runner runner  63496 Dec  7 05:55 B1_1213.csv
+-rw-r--r-- 1 runner runner  57445 Dec  7 05:55 B1_1314.csv
+-rw-r--r-- 1 runner runner  56065 Dec  7 05:55 B1_1415.csv
+-rw-r--r-- 1 runner runner  55172 Dec  7 05:55 B1_1516.csv
+-rw-r--r-- 1 runner runner  54442 Dec  7 05:55 B1_1617.csv
+-rw-r--r-- 1 runner runner  61341 Dec  7 05:55 B1_1718.csv
+-rw-r--r-- 1 runner runner  58925 Dec  7 05:55 B1_1819.csv
+-rw-r--r-- 1 runner runner 104897 Dec  7 05:55 B1_1920.csv
+-rw-r--r-- 1 runner runner 138909 Dec  7 05:55 B1_2021.csv
+-rw-r--r-- 1 runner runner 138528 Dec  7 05:55 B1_2122.csv
+-rw-r--r-- 1 runner runner 135378 Dec  7 05:55 B1_2223.csv
+-rw-r--r-- 1 runner runner 136827 Dec  7 05:55 B1_2324.csv
+-rw-r--r-- 1 runner runner 158659 Dec  7 05:55 B1_2425.csv
+-rw-r--r-- 1 runner runner 158888 Dec  7 05:55 B1_2526.csv
+-rw-r--r-- 1 runner runner  89983 Dec  7 05:48 D1_1213.csv
+-rw-r--r-- 1 runner runner  81743 Dec  7 05:48 D1_1314.csv
+-rw-r--r-- 1 runner runner  79194 Dec  7 05:48 D1_1415.csv
+-rw-r--r-- 1 runner runner  78179 Dec  7 05:48 D1_1516.csv
+-rw-r--r-- 1 runner runner  78466 Dec  7 05:48 D1_1617.csv
+-rw-r--r-- 1 runner runner  78641 Dec  7 05:48 D1_1718.csv
+-rw-r--r-- 1 runner runner  75587 Dec  7 05:48 D1_1819.csv
+-rw-r--r-- 1 runner runner 138965 Dec  7 05:48 D1_1920.csv
+-rw-r--r-- 1 runner runner 139075 Dec  7 05:48 D1_2021.csv
+-rw-r--r-- 1 runner runner 139177 Dec  7 05:48 D1_2122.csv
+-rw-r--r-- 1 runner runner 139302 Dec  7 05:48 D1_2223.csv
+-rw-r--r-- 1 runner runner 135825 Dec  7 05:48 D1_2324.csv
+-rw-r--r-- 1 runner runner 156414 Dec  7 05:48 D1_2425.csv
+-rw-r--r-- 1 runner runner 159944 Dec  7 05:48 D1_2526.csv
+-rw-r--r-- 1 runner runner  81639 Dec  7 05:53 D2_1213.csv
+-rw-r--r-- 1 runner runner  74306 Dec  7 05:53 D2_1314.csv
+-rw-r--r-- 1 runner runner  72300 Dec  7 05:53 D2_1415.csv
+-rw-r--r-- 1 runner runner  71042 Dec  7 05:53 D2_1516.csv
+-rw-r--r-- 1 runner runner  71481 Dec  7 05:53 D2_1617.csv
+-rw-r--r-- 1 runner runner  80130 Dec  7 05:53 D2_1718.csv
+-rw-r--r-- 1 runner runner  75832 Dec  7 05:53 D2_1819.csv
+-rw-r--r-- 1 runner runner 139025 Dec  7 05:53 D2_1920.csv
+-rw-r--r-- 1 runner runner 140043 Dec  7 05:53 D2_2021.csv
+-rw-r--r-- 1 runner runner 140192 Dec  7 05:53 D2_2122.csv
+-rw-r--r-- 1 runner runner 140871 Dec  7 05:53 D2_2223.csv
+-rw-r--r-- 1 runner runner 137285 Dec  7 05:53 D2_2324.csv
+-rw-r--r-- 1 runner runner 157178 Dec  7 05:53 D2_2425.csv
+-rw-r--r-- 1 runner runner 157989 Dec  7 05:53 D2_2526.csv
+-rw-r--r-- 1 runner runner 113085 Dec  7 05:47 E0_1213.csv
+-rw-r--r-- 1 runner runner 103642 Dec  7 05:47 E0_1314.csv
+-rw-r--r-- 1 runner runner 100899 Dec  7 05:47 E0_1415.csv
+-rw-r--r-- 1 runner runner 100656 Dec  7 05:47 E0_1516.csv
+-rw-r--r-- 1 runner runner  99990 Dec  7 05:47 E0_1617.csv
+-rw-r--r-- 1 runner runner 100734 Dec  7 05:47 E0_1718.csv
+-rw-r--r-- 1 runner runner  96144 Dec  7 05:47 E0_1819.csv
+-rw-r--r-- 1 runner runner 175475 Dec  7 05:47 E0_1920.csv
+-rw-r--r-- 1 runner runner 175815 Dec  7 05:47 E0_2021.csv
+-rw-r--r-- 1 runner runner 175363 Dec  7 05:47 E0_2122.csv
+-rw-r--r-- 1 runner runner 176180 Dec  7 05:47 E0_2223.csv
+-rw-r--r-- 1 runner runner 172196 Dec  7 05:47 E0_2324.csv
+-rw-r--r-- 1 runner runner 197110 Dec  7 05:47 E0_2425.csv
+-rw-r--r-- 1 runner runner 203438 Dec  7 05:47 E0_2526.csv
+-rw-r--r-- 1 runner runner 160814 Dec  7 05:49 E1_1213.csv
+-rw-r--r-- 1 runner runner 151727 Dec  7 05:49 E1_1314.csv
+-rw-r--r-- 1 runner runner 147773 Dec  7 05:49 E1_1415.csv
+-rw-r--r-- 1 runner runner 145557 Dec  7 05:49 E1_1516.csv
+-rw-r--r-- 1 runner runner 146364 Dec  7 05:49 E1_1617.csv
+-rw-r--r-- 1 runner runner 146865 Dec  7 05:49 E1_1718.csv
+-rw-r--r-- 1 runner runner 140915 Dec  7 05:49 E1_1819.csv
+-rw-r--r-- 1 runner runner 254740 Dec  7 05:49 E1_1920.csv
+-rw-r--r-- 1 runner runner 255966 Dec  7 05:49 E1_2021.csv
+-rw-r--r-- 1 runner runner 255881 Dec  7 05:49 E1_2122.csv
+-rw-r--r-- 1 runner runner 255779 Dec  7 05:49 E1_2223.csv
+-rw-r--r-- 1 runner runner 251182 Dec  7 05:49 E1_2324.csv
+-rw-r--r-- 1 runner runner 286983 Dec  7 05:49 E1_2425.csv
+-rw-r--r-- 1 runner runner 294390 Dec  7 05:49 E1_2526.csv
+-rw-r--r-- 1 runner runner 161290 Dec  7 05:49 E2_1213.csv
+-rw-r--r-- 1 runner runner 153271 Dec  7 05:49 E2_1314.csv
+-rw-r--r-- 1 runner runner 149432 Dec  7 05:50 E2_1415.csv
+-rw-r--r-- 1 runner runner 145719 Dec  7 05:50 E2_1516.csv
+-rw-r--r-- 1 runner runner 147752 Dec  7 05:50 E2_1617.csv
+-rw-r--r-- 1 runner runner 147850 Dec  7 05:50 E2_1718.csv
+-rw-r--r-- 1 runner runner 141425 Dec  7 05:50 E2_1819.csv
+-rw-r--r-- 1 runner runner 184870 Dec  7 05:50 E2_1920.csv
+-rw-r--r-- 1 runner runner 255775 Dec  7 05:50 E2_2021.csv
+-rw-r--r-- 1 runner runner 256198 Dec  7 05:50 E2_2122.csv
+-rw-r--r-- 1 runner runner 255895 Dec  7 05:50 E2_2223.csv
+-rw-r--r-- 1 runner runner 250001 Dec  7 05:50 E2_2324.csv
+-rw-r--r-- 1 runner runner 286638 Dec  7 05:50 E2_2425.csv
+-rw-r--r-- 1 runner runner 288636 Dec  7 05:50 E2_2526.csv
+-rw-r--r-- 1 runner runner 161039 Dec  7 05:50 E3_1213.csv
+-rw-r--r-- 1 runner runner 152984 Dec  7 05:50 E3_1314.csv
+-rw-r--r-- 1 runner runner 148228 Dec  7 05:50 E3_1415.csv
+-rw-r--r-- 1 runner runner 146296 Dec  7 05:50 E3_1516.csv
+-rw-r--r-- 1 runner runner 147163 Dec  7 05:50 E3_1617.csv
+-rw-r--r-- 1 runner runner 148361 Dec  7 05:50 E3_1718.csv
+-rw-r--r-- 1 runner runner 141832 Dec  7 05:50 E3_1819.csv
+-rw-r--r-- 1 runner runner 203254 Dec  7 05:50 E3_1920.csv
+-rw-r--r-- 1 runner runner 255961 Dec  7 05:50 E3_2021.csv
+-rw-r--r-- 1 runner runner 256169 Dec  7 05:50 E3_2122.csv
+-rw-r--r-- 1 runner runner 255530 Dec  7 05:50 E3_2223.csv
+-rw-r--r-- 1 runner runner 250842 Dec  7 05:50 E3_2324.csv
+-rw-r--r-- 1 runner runner 287557 Dec  7 05:50 E3_2425.csv
+-rw-r--r-- 1 runner runner 290077 Dec  7 05:50 E3_2526.csv
+-rw-r--r-- 1 runner runner 161814 Dec  7 05:50 EC_1213.csv
+-rw-r--r-- 1 runner runner 152958 Dec  7 05:50 EC_1314.csv
+-rw-r--r-- 1 runner runner 150121 Dec  7 05:50 EC_1415.csv
+-rw-r--r-- 1 runner runner 147092 Dec  7 05:50 EC_1516.csv
+-rw-r--r-- 1 runner runner 136493 Dec  7 05:51 EC_1617.csv
+-rw-r--r-- 1 runner runner 136561 Dec  7 05:51 EC_1718.csv
+-rw-r--r-- 1 runner runner 130755 Dec  7 05:51 EC_1819.csv
+-rw-r--r-- 1 runner runner 200100 Dec  7 05:51 EC_1920.csv
+-rw-r--r-- 1 runner runner 205672 Dec  7 05:51 EC_2021.csv
+-rw-r--r-- 1 runner runner 222387 Dec  7 05:51 EC_2122.csv
+-rw-r--r-- 1 runner runner 243611 Dec  7 05:51 EC_2223.csv
+-rw-r--r-- 1 runner runner 239299 Dec  7 05:51 EC_2324.csv
+-rw-r--r-- 1 runner runner 276264 Dec  7 05:51 EC_2425.csv
+-rw-r--r-- 1 runner runner 276074 Dec  7 05:51 EC_2526.csv
+-rw-r--r-- 1 runner runner 110075 Dec  7 05:48 F1_1213.csv
+-rw-r--r-- 1 runner runner 100451 Dec  7 05:49 F1_1314.csv
+-rw-r--r-- 1 runner runner  96761 Dec  7 05:49 F1_1415.csv
+-rw-r--r-- 1 runner runner  95146 Dec  7 05:49 F1_1516.csv
+-rw-r--r-- 1 runner runner  94928 Dec  7 05:49 F1_1617.csv
+-rw-r--r-- 1 runner runner  95353 Dec  7 05:49 F1_1718.csv
+-rw-r--r-- 1 runner runner  91888 Dec  7 05:49 F1_1819.csv
+-rw-r--r-- 1 runner runner 125011 Dec  7 05:49 F1_1920.csv
+-rw-r--r-- 1 runner runner 170539 Dec  7 05:49 F1_2021.csv
+-rw-r--r-- 1 runner runner 171274 Dec  7 05:49 F1_2122.csv
+-rw-r--r-- 1 runner runner 171165 Dec  7 05:49 F1_2223.csv
+-rw-r--r-- 1 runner runner 135000 Dec  7 05:49 F1_2324.csv
+-rw-r--r-- 1 runner runner 154703 Dec  7 05:49 F1_2425.csv
+-rw-r--r-- 1 runner runner 158471 Dec  7 05:49 F1_2526.csv
+-rw-r--r-- 1 runner runner  97015 Dec  7 05:54 F2_1213.csv
+-rw-r--r-- 1 runner runner  87895 Dec  7 05:54 F2_1314.csv
+-rw-r--r-- 1 runner runner  85476 Dec  7 05:54 F2_1415.csv
+-rw-r--r-- 1 runner runner  84878 Dec  7 05:54 F2_1516.csv
+-rw-r--r-- 1 runner runner  84654 Dec  7 05:54 F2_1617.csv
+-rw-r--r-- 1 runner runner  96821 Dec  7 05:54 F2_1718.csv
+-rw-r--r-- 1 runner runner  91815 Dec  7 05:54 F2_1819.csv
+-rw-r--r-- 1 runner runner 125737 Dec  7 05:54 F2_1920.csv
+-rw-r--r-- 1 runner runner 170365 Dec  7 05:54 F2_2021.csv
+-rw-r--r-- 1 runner runner 170624 Dec  7 05:54 F2_2122.csv
+-rw-r--r-- 1 runner runner 170203 Dec  7 05:54 F2_2223.csv
+-rw-r--r-- 1 runner runner 167269 Dec  7 05:54 F2_2324.csv
+-rw-r--r-- 1 runner runner 155252 Dec  7 05:54 F2_2425.csv
+-rw-r--r-- 1 runner runner 156238 Dec  7 05:54 F2_2526.csv
+-rw-r--r-- 1 runner runner  60735 Dec  7 05:56 G1_1213.csv
+-rw-r--r-- 1 runner runner  71347 Dec  7 05:56 G1_1314.csv
+-rw-r--r-- 1 runner runner  67908 Dec  7 05:56 G1_1415.csv
+-rw-r--r-- 1 runner runner  55025 Dec  7 05:56 G1_1516.csv
+-rw-r--r-- 1 runner runner  53266 Dec  7 05:56 G1_1617.csv
+-rw-r--r-- 1 runner runner  59522 Dec  7 05:56 G1_1718.csv
+-rw-r--r-- 1 runner runner  57786 Dec  7 05:56 G1_1819.csv
+-rw-r--r-- 1 runner runner 107420 Dec  7 05:56 G1_1920.csv
+-rw-r--r-- 1 runner runner 107072 Dec  7 05:56 G1_2021.csv
+-rw-r--r-- 1 runner runner 107981 Dec  7 05:56 G1_2122.csv
+-rw-r--r-- 1 runner runner 108399 Dec  7 05:56 G1_2223.csv
+-rw-r--r-- 1 runner runner 105713 Dec  7 05:56 G1_2324.csv
+-rw-r--r-- 1 runner runner 117759 Dec  7 05:56 G1_2425.csv
+-rw-r--r-- 1 runner runner 117010 Dec  7 05:56 G1_2526.csv
+-rw-r--r-- 1 runner runner 109491 Dec  7 05:48 I1_1213.csv
+-rw-r--r-- 1 runner runner  99710 Dec  7 05:48 I1_1314.csv
+-rw-r--r-- 1 runner runner  96108 Dec  7 05:48 I1_1415.csv
+-rw-r--r-- 1 runner runner  95127 Dec  7 05:48 I1_1516.csv
+-rw-r--r-- 1 runner runner  95048 Dec  7 05:48 I1_1617.csv
+-rw-r--r-- 1 runner runner  95137 Dec  7 05:48 I1_1718.csv
+-rw-r--r-- 1 runner runner  91392 Dec  7 05:48 I1_1819.csv
+-rw-r--r-- 1 runner runner 170130 Dec  7 05:48 I1_1920.csv
+-rw-r--r-- 1 runner runner 170667 Dec  7 05:48 I1_2021.csv
+-rw-r--r-- 1 runner runner 171204 Dec  7 05:48 I1_2122.csv
+-rw-r--r-- 1 runner runner 171573 Dec  7 05:48 I1_2223.csv
+-rw-r--r-- 1 runner runner 167015 Dec  7 05:48 I1_2324.csv
+-rw-r--r-- 1 runner runner 191722 Dec  7 05:48 I1_2425.csv
+-rw-r--r-- 1 runner runner 196217 Dec  7 05:48 I1_2526.csv
+-rw-r--r-- 1 runner runner 119566 Dec  7 05:53 I2_1213.csv
+-rw-r--r-- 1 runner runner 107351 Dec  7 05:53 I2_1314.csv
+-rw-r--r-- 1 runner runner 104774 Dec  7 05:53 I2_1415.csv
+-rw-r--r-- 1 runner runner 102691 Dec  7 05:53 I2_1516.csv
+-rw-r--r-- 1 runner runner 102631 Dec  7 05:53 I2_1617.csv
+-rw-r--r-- 1 runner runner 117079 Dec  7 05:53 I2_1718.csv
+-rw-r--r-- 1 runner runner  82327 Dec  7 05:53 I2_1819.csv
+-rw-r--r-- 1 runner runner 169422 Dec  7 05:53 I2_1920.csv
+-rw-r--r-- 1 runner runner 170381 Dec  7 05:53 I2_2021.csv
+-rw-r--r-- 1 runner runner 171409 Dec  7 05:53 I2_2122.csv
+-rw-r--r-- 1 runner runner 169009 Dec  7 05:53 I2_2223.csv
+-rw-r--r-- 1 runner runner 166710 Dec  7 05:53 I2_2324.csv
+-rw-r--r-- 1 runner runner 192674 Dec  7 05:53 I2_2425.csv
+-rw-r--r-- 1 runner runner 190966 Dec  7 05:53 I2_2526.csv
+-rw-r--r-- 1 runner runner  79618 Dec  7 05:54 N1_1213.csv
+-rw-r--r-- 1 runner runner  72686 Dec  7 05:54 N1_1314.csv
+-rw-r--r-- 1 runner runner  70441 Dec  7 05:54 N1_1415.csv
+-rw-r--r-- 1 runner runner  69113 Dec  7 05:54 N1_1516.csv
+-rw-r--r-- 1 runner runner  69567 Dec  7 05:54 N1_1617.csv
+-rw-r--r-- 1 runner runner  77802 Dec  7 05:54 N1_1718.csv
+-rw-r--r-- 1 runner runner  75168 Dec  7 05:55 N1_1819.csv
+-rw-r--r-- 1 runner runner 105545 Dec  7 05:55 N1_1920.csv
+-rw-r--r-- 1 runner runner 138587 Dec  7 05:55 N1_2021.csv
+-rw-r--r-- 1 runner runner 138801 Dec  7 05:55 N1_2122.csv
+-rw-r--r-- 1 runner runner 139065 Dec  7 05:55 N1_2223.csv
+-rw-r--r-- 1 runner runner 135643 Dec  7 05:55 N1_2324.csv
+-rw-r--r-- 1 runner runner 155460 Dec  7 05:55 N1_2425.csv
+-rw-r--r-- 1 runner runner 158364 Dec  7 05:55 N1_2526.csv
+-rw-r--r-- 1 runner runner  62627 Dec  7 05:55 P1_1213.csv
+-rw-r--r-- 1 runner runner  56795 Dec  7 05:55 P1_1314.csv
+-rw-r--r-- 1 runner runner  70174 Dec  7 05:55 P1_1415.csv
+-rw-r--r-- 1 runner runner  68971 Dec  7 05:55 P1_1516.csv
+-rw-r--r-- 1 runner runner  68735 Dec  7 05:55 P1_1617.csv
+-rw-r--r-- 1 runner runner  77337 Dec  7 05:55 P1_1718.csv
+-rw-r--r-- 1 runner runner  74751 Dec  7 05:55 P1_1819.csv
+-rw-r--r-- 1 runner runner 138631 Dec  7 05:55 P1_1920.csv
+-rw-r--r-- 1 runner runner 139013 Dec  7 05:55 P1_2021.csv
+-rw-r--r-- 1 runner runner 139055 Dec  7 05:55 P1_2122.csv
+-rw-r--r-- 1 runner runner 139035 Dec  7 05:56 P1_2223.csv
+-rw-r--r-- 1 runner runner 135008 Dec  7 05:56 P1_2324.csv
+-rw-r--r-- 1 runner runner 153596 Dec  7 05:56 P1_2425.csv
+-rw-r--r-- 1 runner runner 157715 Dec  7 05:56 P1_2526.csv
+-rw-r--r-- 1 runner runner  66786 Dec  7 05:51 SC0_1213.csv
+-rw-r--r-- 1 runner runner  63259 Dec  7 05:51 SC0_1314.csv
+-rw-r--r-- 1 runner runner  61399 Dec  7 05:51 SC0_1415.csv
+-rw-r--r-- 1 runner runner  60523 Dec  7 05:51 SC0_1516.csv
+-rw-r--r-- 1 runner runner  60431 Dec  7 05:51 SC0_1617.csv
+-rw-r--r-- 1 runner runner  60384 Dec  7 05:51 SC0_1718.csv
+-rw-r--r-- 1 runner runner  58288 Dec  7 05:51 SC0_1819.csv
+-rw-r--r-- 1 runner runner  82811 Dec  7 05:51 SC0_1920.csv
+-rw-r--r-- 1 runner runner 105286 Dec  7 05:51 SC0_2021.csv
+-rw-r--r-- 1 runner runner 105588 Dec  7 05:51 SC0_2122.csv
+-rw-r--r-- 1 runner runner 105939 Dec  7 05:51 SC0_2223.csv
+-rw-r--r-- 1 runner runner 103688 Dec  7 05:51 SC0_2324.csv
+-rw-r--r-- 1 runner runner 118635 Dec  7 05:51 SC0_2425.csv
+-rw-r--r-- 1 runner runner 118594 Dec  7 05:51 SC0_2526.csv
+-rw-r--r-- 1 runner runner  47964 Dec  7 05:51 SC1_1213.csv
+-rw-r--r-- 1 runner runner  43079 Dec  7 05:51 SC1_1314.csv
+-rw-r--r-- 1 runner runner  41777 Dec  7 05:51 SC1_1415.csv
+-rw-r--r-- 1 runner runner  40642 Dec  7 05:51 SC1_1516.csv
+-rw-r--r-- 1 runner runner  41620 Dec  7 05:51 SC1_1617.csv
+-rw-r--r-- 1 runner runner  49059 Dec  7 05:51 SC1_1718.csv
+-rw-r--r-- 1 runner runner  45984 Dec  7 05:51 SC1_1819.csv
+-rw-r--r-- 1 runner runner  63667 Dec  7 05:52 SC1_1920.csv
+-rw-r--r-- 1 runner runner  62528 Dec  7 05:52 SC1_2021.csv
+-rw-r--r-- 1 runner runner  83674 Dec  7 05:52 SC1_2122.csv
+-rw-r--r-- 1 runner runner  83969 Dec  7 05:52 SC1_2223.csv
+-rw-r--r-- 1 runner runner  81995 Dec  7 05:52 SC1_2324.csv
+-rw-r--r-- 1 runner runner  93788 Dec  7 05:52 SC1_2425.csv
+-rw-r--r-- 1 runner runner  94837 Dec  7 05:52 SC1_2526.csv
+-rw-r--r-- 1 runner runner  45031 Dec  7 05:52 SC2_1213.csv
+-rw-r--r-- 1 runner runner  39933 Dec  7 05:52 SC2_1314.csv
+-rw-r--r-- 1 runner runner  39625 Dec  7 05:52 SC2_1415.csv
+-rw-r--r-- 1 runner runner  38500 Dec  7 05:52 SC2_1516.csv
+-rw-r--r-- 1 runner runner  41970 Dec  7 05:52 SC2_1617.csv
+-rw-r--r-- 1 runner runner  48031 Dec  7 05:52 SC2_1718.csv
+-rw-r--r-- 1 runner runner  46227 Dec  7 05:52 SC2_1819.csv
+-rw-r--r-- 1 runner runner  64518 Dec  7 05:52 SC2_1920.csv
+-rw-r--r-- 1 runner runner  50048 Dec  7 05:52 SC2_2021.csv
+-rw-r--r-- 1 runner runner  83348 Dec  7 05:52 SC2_2122.csv
+-rw-r--r-- 1 runner runner  83683 Dec  7 05:52 SC2_2223.csv
+-rw-r--r-- 1 runner runner  81152 Dec  7 05:52 SC2_2324.csv
+-rw-r--r-- 1 runner runner  94833 Dec  7 05:52 SC2_2425.csv
+-rw-r--r-- 1 runner runner  93536 Dec  7 05:52 SC2_2526.csv
+-rw-r--r-- 1 runner runner  44468 Dec  7 05:52 SC3_1213.csv
+-rw-r--r-- 1 runner runner  40774 Dec  7 05:52 SC3_1314.csv
+-rw-r--r-- 1 runner runner  39769 Dec  7 05:52 SC3_1415.csv
+-rw-r--r-- 1 runner runner  38410 Dec  7 05:52 SC3_1516.csv
+-rw-r--r-- 1 runner runner  41526 Dec  7 05:52 SC3_1617.csv
+-rw-r--r-- 1 runner runner  48477 Dec  7 05:52 SC3_1718.csv
+-rw-r--r-- 1 runner runner  46019 Dec  7 05:52 SC3_1819.csv
+-rw-r--r-- 1 runner runner  64181 Dec  7 05:52 SC3_1920.csv
+-rw-r--r-- 1 runner runner  50399 Dec  7 05:52 SC3_2021.csv
+-rw-r--r-- 1 runner runner  84198 Dec  7 05:52 SC3_2122.csv
+-rw-r--r-- 1 runner runner  84515 Dec  7 05:52 SC3_2223.csv
+-rw-r--r-- 1 runner runner  81624 Dec  7 05:52 SC3_2324.csv
+-rw-r--r-- 1 runner runner  94089 Dec  7 05:52 SC3_2425.csv
+-rw-r--r-- 1 runner runner  92537 Dec  7 05:53 SC3_2526.csv
+-rw-r--r-- 1 runner runner 110545 Dec  7 05:47 SP1_1213.csv
+-rw-r--r-- 1 runner runner 100249 Dec  7 05:47 SP1_1314.csv
+-rw-r--r-- 1 runner runner  97119 Dec  7 05:47 SP1_1415.csv
+-rw-r--r-- 1 runner runner  96045 Dec  7 05:47 SP1_1516.csv
+-rw-r--r-- 1 runner runner  96226 Dec  7 05:47 SP1_1617.csv
+-rw-r--r-- 1 runner runner  96801 Dec  7 05:47 SP1_1718.csv
+-rw-r--r-- 1 runner runner  92914 Dec  7 05:47 SP1_1819.csv
+-rw-r--r-- 1 runner runner 171484 Dec  7 05:47 SP1_1920.csv
+-rw-r--r-- 1 runner runner 171721 Dec  7 05:47 SP1_2021.csv
+-rw-r--r-- 1 runner runner 172174 Dec  7 05:47 SP1_2122.csv
+-rw-r--r-- 1 runner runner 172199 Dec  7 05:47 SP1_2223.csv
+-rw-r--r-- 1 runner runner 168164 Dec  7 05:48 SP1_2324.csv
+-rw-r--r-- 1 runner runner 192863 Dec  7 05:48 SP1_2425.csv
+-rw-r--r-- 1 runner runner 197653 Dec  7 05:48 SP1_2526.csv
+-rw-r--r-- 1 runner runner 122149 Dec  7 05:53 SP2_1213.csv
+-rw-r--r-- 1 runner runner 110653 Dec  7 05:53 SP2_1314.csv
+-rw-r--r-- 1 runner runner 106268 Dec  7 05:53 SP2_1415.csv
+-rw-r--r-- 1 runner runner 104203 Dec  7 05:54 SP2_1516.csv
+-rw-r--r-- 1 runner runner 103750 Dec  7 05:54 SP2_1617.csv
+-rw-r--r-- 1 runner runner 117387 Dec  7 05:54 SP2_1718.csv
+-rw-r--r-- 1 runner runner 110019 Dec  7 05:54 SP2_1819.csv
+-rw-r--r-- 1 runner runner 208074 Dec  7 05:54 SP2_1920.csv
+-rw-r--r-- 1 runner runner 207328 Dec  7 05:54 SP2_2021.csv
+-rw-r--r-- 1 runner runner 207787 Dec  7 05:54 SP2_2122.csv
+-rw-r--r-- 1 runner runner 202621 Dec  7 05:54 SP2_2223.csv
+-rw-r--r-- 1 runner runner 199754 Dec  7 05:54 SP2_2324.csv
+-rw-r--r-- 1 runner runner 230032 Dec  7 05:54 SP2_2425.csv
+-rw-r--r-- 1 runner runner 237701 Dec  7 05:54 SP2_2526.csv
+-rw-r--r-- 1 runner runner  82692 Dec  7 05:56 T1_1213.csv
+-rw-r--r-- 1 runner runner  74698 Dec  7 05:56 T1_1314.csv
+-rw-r--r-- 1 runner runner  72285 Dec  7 05:56 T1_1415.csv
+-rw-r--r-- 1 runner runner  71621 Dec  7 05:56 T1_1516.csv
+-rw-r--r-- 1 runner runner  70825 Dec  7 05:56 T1_1617.csv
+-rw-r--r-- 1 runner runner  79062 Dec  7 05:56 T1_1718.csv
+-rw-r--r-- 1 runner runner  76515 Dec  7 05:56 T1_1819.csv
+-rw-r--r-- 1 runner runner 139935 Dec  7 05:56 T1_1920.csv
+-rw-r--r-- 1 runner runner 191916 Dec  7 05:56 T1_2021.csv
+-rw-r--r-- 1 runner runner 173920 Dec  7 05:56 T1_2122.csv
+-rw-r--r-- 1 runner runner 147535 Dec  7 05:56 T1_2223.csv
+-rw-r--r-- 1 runner runner 169459 Dec  7 05:56 T1_2324.csv
+-rw-r--r-- 1 runner runner 173297 Dec  7 05:56 T1_2425.csv
+-rw-r--r-- 1 runner runner 158392 Dec  7 05:56 T1_2526.csv
