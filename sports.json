@@ -32,14 +32,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_chile_campeonato",
-    "group": "Soccer",
-    "title": "Primera Divisi\u00f3n - Chile",
-    "description": "Campeonato Chileno",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_denmark_superliga",
     "group": "Soccer",
     "title": "Denmark Superliga",

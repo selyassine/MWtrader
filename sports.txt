@@ -2,7 +2,6 @@ soccer_argentina_primera_division             Primera División - Argentina
 soccer_australia_aleague                      A-League
 soccer_austria_bundesliga                     Austrian Football Bundesliga
 soccer_belgium_first_div                      Belgium First Div
-soccer_chile_campeonato                       Primera División - Chile
 soccer_denmark_superliga                      Denmark Superliga
 soccer_efl_champ                              Championship
 soccer_england_efl_cup                        EFL Cup
