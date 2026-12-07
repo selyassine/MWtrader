@@ -96,6 +96,7 @@ def evaluate(preds: pd.DataFrame, bets: pd.DataFrame, equity: pd.DataFrame,
             ok = np.isfinite(fair)
             if ok.any():
                 c = clv(b["odds"].to_numpy()[ok], fair[ok])
+                bets.loc[b.index[ok], "clv"] = c  # CLV par pari, pour les analyses par saison
                 se_c = c.std(ddof=1) / np.sqrt(len(c)) if len(c) > 1 else np.inf
                 res["betting"]["clv_1x2"] = {"mean_log_clv": float(c.mean()), "share_positive": float((c > 0).mean()),
                                              "ci_low": float(c.mean() - 1.96 * se_c),
