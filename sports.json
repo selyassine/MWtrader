@@ -120,6 +120,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_germany_bundesliga_women",
+    "group": "Soccer",
+    "title": "Frauen-Bundesliga",
+    "description": "German Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_germany_liga3",
     "group": "Soccer",
     "title": "3. Liga - Germany",
@@ -132,6 +140,14 @@
     "group": "Soccer",
     "title": "Super League - Greece",
     "description": "Greek Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_italy_coppa_italia",
+    "group": "Soccer",
+    "title": "Coppa Italia",
+    "description": "Italian Soccer",
     "active": true,
     "has_outrights": false
   },
@@ -156,6 +172,14 @@
     "group": "Soccer",
     "title": "J League",
     "description": "Japan Soccer League",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_korea_kleague1",
+    "group": "Soccer",
+    "title": "K League 1",
+    "description": "Korean Soccer",
     "active": true,
     "has_outrights": false
   },
