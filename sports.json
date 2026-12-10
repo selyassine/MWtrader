@@ -48,14 +48,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_england_efl_trophy",
-    "group": "Soccer",
-    "title": "EFL Trophy",
-    "description": "EFL Trophy",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_england_league1",
     "group": "Soccer",
     "title": "League 1",
@@ -268,14 +260,6 @@
     "group": "Soccer",
     "title": "Turkey Super League",
     "description": "Turkish Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_uefa_champs_league",
-    "group": "Soccer",
-    "title": "UEFA Champions League",
-    "description": "European Champions League",
     "active": true,
     "has_outrights": false
   },

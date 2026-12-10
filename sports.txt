@@ -4,7 +4,6 @@ soccer_austria_bundesliga                     Austrian Football Bundesliga
 soccer_belgium_first_div                      Belgium First Div
 soccer_efl_champ                              Championship
 soccer_england_efl_cup                        EFL Cup
-soccer_england_efl_trophy                     EFL Trophy
 soccer_england_league1                        League 1
 soccer_england_league2                        League 2
 soccer_epl                                    EPL
@@ -32,7 +31,6 @@ soccer_spain_segunda_division                 La Liga 2 - Spain
 soccer_spl                                    Premiership - Scotland
 soccer_switzerland_superleague                Swiss Superleague
 soccer_turkey_super_league                    Turkey Super League
-soccer_uefa_champs_league                     UEFA Champions League
 soccer_uefa_europa_conference_league          UEFA Europa Conference League
 soccer_uefa_europa_league                     UEFA Europa League
 soccer_uefa_nations_league                    UEFA Nations League
