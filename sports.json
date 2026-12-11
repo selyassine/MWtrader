@@ -264,18 +264,10 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_uefa_europa_conference_league",
+    "key": "soccer_uefa_champs_league",
     "group": "Soccer",
-    "title": "UEFA Europa Conference League",
-    "description": "UEFA Europa Conference League",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_uefa_europa_league",
-    "group": "Soccer",
-    "title": "UEFA Europa League",
-    "description": "European Europa League",
+    "title": "UEFA Champions League",
+    "description": "European Champions League",
     "active": true,
     "has_outrights": false
   },
