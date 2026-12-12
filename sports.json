@@ -32,6 +32,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_chile_campeonato",
+    "group": "Soccer",
+    "title": "Primera Divisi\u00f3n - Chile",
+    "description": "Campeonato Chileno",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_efl_champ",
     "group": "Soccer",
     "title": "Championship",
@@ -224,6 +232,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_spain_copa_del_rey",
+    "group": "Soccer",
+    "title": "Copa del Rey",
+    "description": "Spanish Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_spain_la_liga",
     "group": "Soccer",
     "title": "La Liga - Spain",
@@ -268,6 +284,22 @@
     "group": "Soccer",
     "title": "UEFA Champions League",
     "description": "European Champions League",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_uefa_europa_conference_league",
+    "group": "Soccer",
+    "title": "UEFA Europa Conference League",
+    "description": "UEFA Europa Conference League",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_uefa_europa_league",
+    "group": "Soccer",
+    "title": "UEFA Europa League",
+    "description": "European Europa League",
     "active": true,
     "has_outrights": false
   },
