@@ -1,13 +1,5 @@
 [
   {
-    "key": "soccer_argentina_primera_division",
-    "group": "Soccer",
-    "title": "Primera Divisi\u00f3n - Argentina",
-    "description": "Argentine Primera Divisi\u00f3n",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_australia_aleague",
     "group": "Soccer",
     "title": "A-League",
@@ -172,14 +164,6 @@
     "group": "Soccer",
     "title": "J League",
     "description": "Japan Soccer League",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_korea_kleague1",
-    "group": "Soccer",
-    "title": "K League 1",
-    "description": "Korean Soccer",
     "active": true,
     "has_outrights": false
   },
