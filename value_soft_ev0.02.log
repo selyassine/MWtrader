@@ -1,0 +1,41 @@
+[pinnacle] Prédictions walk-forward de 2022-07-01 à 2024-06-30…
+  15567 matchs prédits. Simulation des mises…
+  777 paris simulés. Capital final : 1169.75
+Verdict : Le modèle ne bat pas le marché de clôture. Ne pas engager d'argent réel : améliorer le modèle ou tester des marchés moins efficients.
+Rapport : reports/validation/value_soft_ev0.02/pinnacle/report.html
+Tableau comparatif : reports/validation/value_soft_ev0.02/summary.md
+# Comparaison des modèles
+
+Écart = log-loss modèle − log-loss marché ; négatif = le modèle fait mieux que le marché.
+
+| Modèle | Log-loss modèle | Log-loss marché (clôture) | Écart | p (modèle meilleur) | ECE | Paris | ROI | IC 95 % ROI | CLV moyen | Capital final |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pinnacle | 0.9951 | 0.9913 | +0.0038 | 1 | 0.0045 | 777 | +3.8% | [-9.7% ; +10.9%] (1X2) | +0.021 | 1170 |
+
+## Par championnat (modèle vs clôture)
+
+| Championnat | Matchs | Marge bookmaker | Écart pinnacle | p (pinnacle meilleur) |
+| --- | --- | --- | --- | --- |
+| SC2 | 350 | 5.8% | -0.0035 | 0.244 |
+| D1 | 612 | 2.7% | +0.0005 | 0.574 |
+| G1 | 479 | 4.9% | +0.0005 | 0.552 |
+| F1 | 686 | 2.6% | +0.0006 | 0.584 |
+| SP1 | 760 | 2.6% | +0.0006 | 0.6 |
+| E2 | 1104 | 3.6% | +0.0009 | 0.655 |
+| SC0 | 456 | 3.1% | +0.0018 | 0.698 |
+| EC | 1102 | 4.8% | +0.0019 | 0.741 |
+| D2 | 612 | 3.0% | +0.0022 | 0.775 |
+| E1 | 1104 | 3.0% | +0.0029 | 0.929 |
+| B1 | 616 | 3.6% | +0.0031 | 0.819 |
+| I1 | 760 | 2.6% | +0.0038 | 0.942 |
+| SP2 | 922 | 3.2% | +0.0045 | 0.929 |
+| I2 | 756 | 2.9% | +0.0047 | 0.943 |
+| E3 | 1103 | 3.5% | +0.0048 | 0.989 |
+| P1 | 611 | 3.1% | +0.0063 | 0.975 |
+| SC3 | 357 | 5.9% | +0.0064 | 0.893 |
+| E0 | 760 | 2.7% | +0.0065 | 0.996 |
+| T1 | 692 | 3.1% | +0.0068 | 0.981 |
+| N1 | 612 | 3.2% | +0.0093 | 0.999 |
+| F2 | 754 | 3.5% | +0.0095 | 0.999 |
+| SC1 | 359 | 4.7% | +0.0103 | 0.992 |
+
