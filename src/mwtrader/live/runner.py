@@ -342,7 +342,7 @@ def summary(bets: pd.DataFrame, log: dict, now: datetime) -> str:
     done = bets[bets["status"].isin(["won", "lost"])]
     staked = pd.to_numeric(done["stake"], errors="coerce").sum()
     profit = pd.to_numeric(done["profit"], errors="coerce").sum()
-    clv = pd.to_numeric(bets["clv"], errors="coerce").dropna()
+    clv = pd.to_numeric(bets.loc[bets["status"] != "void", "clv"], errors="coerce").dropna()
     if len(clv) > 1:
         se = clv.std(ddof=1) / np.sqrt(len(clv))
         clv_txt = f"{clv.mean():+.2%} (IC 95 % [{clv.mean() - 1.96 * se:+.2%} ; {clv.mean() + 1.96 * se:+.2%}])"
@@ -351,7 +351,8 @@ def summary(bets: pd.DataFrame, log: dict, now: datetime) -> str:
     lines = [
         "# MWtrader — paper trading en direct",
         "",
-        f"Dernière exécution : {log['run_at']} · crédits API restants : {log.get('credits_remaining')}",
+        f"Dernière exécution : {log['run_at']} · crédits API restants : "
+        f"{log.get('credits_remaining') or log.get('credits_before')}",
         "",
         "| Indicateur | Valeur |",
         "| --- | --- |",
