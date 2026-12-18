@@ -152,22 +152,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_norway_eliteserien",
-    "group": "Soccer",
-    "title": "Eliteserien - Norway",
-    "description": "Norwegian Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_poland_ekstraklasa",
-    "group": "Soccer",
-    "title": "Ekstraklasa - Poland",
-    "description": "Polish Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_portugal_primeira_liga",
     "group": "Soccer",
     "title": "Primeira Liga - Portugal",
@@ -180,14 +164,6 @@
     "group": "Soccer",
     "title": "Saudi Pro League",
     "description": "Saudi Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_spain_copa_del_rey",
-    "group": "Soccer",
-    "title": "Copa del Rey",
-    "description": "Spanish Soccer",
     "active": true,
     "has_outrights": false
   },
@@ -236,14 +212,6 @@
     "group": "Soccer",
     "title": "UEFA Champions League",
     "description": "European Champions League",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_uefa_europa_conference_league",
-    "group": "Soccer",
-    "title": "UEFA Europa Conference League",
-    "description": "UEFA Europa Conference League",
     "active": true,
     "has_outrights": false
   },
