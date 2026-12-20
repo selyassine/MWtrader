@@ -32,6 +32,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_england_efl_trophy",
+    "group": "Soccer",
+    "title": "EFL Trophy",
+    "description": "EFL Trophy",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_england_league1",
     "group": "Soccer",
     "title": "League 1",
@@ -56,6 +64,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_fa_cup",
+    "group": "Soccer",
+    "title": "FA Cup",
+    "description": "Football Association Challenge Cup",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_france_coupe_de_france",
     "group": "Soccer",
     "title": "Coupe de France",
@@ -75,14 +91,6 @@
     "key": "soccer_germany_bundesliga",
     "group": "Soccer",
     "title": "Bundesliga - Germany",
-    "description": "German Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_germany_bundesliga2",
-    "group": "Soccer",
-    "title": "Bundesliga 2 - Germany",
     "description": "German Soccer",
     "active": true,
     "has_outrights": false
@@ -140,6 +148,14 @@
     "group": "Soccer",
     "title": "Dutch Eredivisie",
     "description": "Dutch Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_norway_eliteserien",
+    "group": "Soccer",
+    "title": "Eliteserien - Norway",
+    "description": "Norwegian Soccer",
     "active": true,
     "has_outrights": false
   },
