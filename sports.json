@@ -8,6 +8,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_austria_bundesliga",
+    "group": "Soccer",
+    "title": "Austrian Football Bundesliga",
+    "description": "Austrian Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_belgium_first_div",
     "group": "Soccer",
     "title": "Belgium First Div",
@@ -72,17 +80,17 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_france_coupe_de_france",
+    "key": "soccer_france_ligue_one",
     "group": "Soccer",
-    "title": "Coupe de France",
+    "title": "Ligue 1 - France",
     "description": "French Soccer",
     "active": true,
     "has_outrights": false
   },
   {
-    "key": "soccer_france_ligue_one",
+    "key": "soccer_france_ligue_two",
     "group": "Soccer",
-    "title": "Ligue 1 - France",
+    "title": "Ligue 2 - France",
     "description": "French Soccer",
     "active": true,
     "has_outrights": false
@@ -196,14 +204,6 @@
     "group": "Soccer",
     "title": "Premiership - Scotland",
     "description": "Scottish Premiership",
-    "active": true,
-    "has_outrights": false
-  },
-  {
-    "key": "soccer_switzerland_superleague",
-    "group": "Soccer",
-    "title": "Swiss Superleague",
-    "description": "Swiss Soccer",
     "active": true,
     "has_outrights": false
   },
