@@ -40,14 +40,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_england_efl_trophy",
-    "group": "Soccer",
-    "title": "EFL Trophy",
-    "description": "EFL Trophy",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_england_league1",
     "group": "Soccer",
     "title": "League 1",
@@ -99,6 +91,14 @@
     "key": "soccer_germany_bundesliga",
     "group": "Soccer",
     "title": "Bundesliga - Germany",
+    "description": "German Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_germany_bundesliga2",
+    "group": "Soccer",
+    "title": "Bundesliga 2 - Germany",
     "description": "German Soccer",
     "active": true,
     "has_outrights": false
@@ -180,6 +180,22 @@
     "group": "Soccer",
     "title": "Premiership - Scotland",
     "description": "Scottish Premiership",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_switzerland_superleague",
+    "group": "Soccer",
+    "title": "Swiss Superleague",
+    "description": "Swiss Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_turkey_super_league",
+    "group": "Soccer",
+    "title": "Turkey Super League",
+    "description": "Turkish Soccer",
     "active": true,
     "has_outrights": false
   },
