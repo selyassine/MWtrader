@@ -120,14 +120,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_greece_super_league",
-    "group": "Soccer",
-    "title": "Super League - Greece",
-    "description": "Greek Soccer",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_italy_serie_a",
     "group": "Soccer",
     "title": "Serie A - Italy",
@@ -156,6 +148,14 @@
     "group": "Soccer",
     "title": "Primeira Liga - Portugal",
     "description": "Portugese Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_saudi_arabia_pro_league",
+    "group": "Soccer",
+    "title": "Saudi Pro League",
+    "description": "Saudi Soccer",
     "active": true,
     "has_outrights": false
   },

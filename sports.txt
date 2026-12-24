@@ -13,11 +13,11 @@ soccer_germany_bundesliga                     Bundesliga - Germany
 soccer_germany_bundesliga2                    Bundesliga 2 - Germany
 soccer_germany_dfb_pokal                      DFB-Pokal
 soccer_germany_liga3                          3. Liga - Germany
-soccer_greece_super_league                    Super League - Greece
 soccer_italy_serie_a                          Serie A - Italy
 soccer_italy_serie_b                          Serie B - Italy
 soccer_netherlands_eredivisie                 Dutch Eredivisie
 soccer_portugal_primeira_liga                 Primeira Liga - Portugal
+soccer_saudi_arabia_pro_league                Saudi Pro League
 soccer_spain_la_liga                          La Liga - Spain
 soccer_spain_segunda_division                 La Liga 2 - Spain
 soccer_spl                                    Premiership - Scotland
