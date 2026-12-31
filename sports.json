@@ -24,6 +24,14 @@
     "has_outrights": false
   },
   {
+    "key": "soccer_brazil_campeonato",
+    "group": "Soccer",
+    "title": "Brazil S\u00e9rie A",
+    "description": "Brasileir\u00e3o S\u00e9rie A",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_efl_champ",
     "group": "Soccer",
     "title": "Championship",
