@@ -1,5 +1,13 @@
 [
   {
+    "key": "soccer_argentina_primera_division",
+    "group": "Soccer",
+    "title": "Primera Divisi\u00f3n - Argentina",
+    "description": "Argentine Primera Divisi\u00f3n",
+    "active": true,
+    "has_outrights": false
+  },
+  {
     "key": "soccer_australia_aleague",
     "group": "Soccer",
     "title": "A-League",
@@ -140,6 +148,14 @@
     "group": "Soccer",
     "title": "Serie B - Italy",
     "description": "Italian Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_mexico_ligamx",
+    "group": "Soccer",
+    "title": "Liga MX",
+    "description": "Mexican Soccer",
     "active": true,
     "has_outrights": false
   },
