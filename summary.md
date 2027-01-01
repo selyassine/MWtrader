@@ -1,6 +1,6 @@
 # MWtrader — paper trading en direct
 
-Dernière exécution : 2027-01-01T02:10:29Z · crédits API restants : 127
+Dernière exécution : 2027-01-01T10:15:59Z · crédits API restants : 127
 
 | Indicateur | Valeur |
 | --- | --- |
