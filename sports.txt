@@ -3,18 +3,19 @@ soccer_australia_aleague                      A-League
 soccer_austria_bundesliga                     Austrian Football Bundesliga
 soccer_belgium_first_div                      Belgium First Div
 soccer_brazil_campeonato                      Brazil Série A
-soccer_efl_champ                              Championship
 soccer_england_efl_cup                        EFL Cup
 soccer_england_league1                        League 1
 soccer_england_league2                        League 2
 soccer_epl                                    EPL
 soccer_fa_cup                                 FA Cup
+soccer_france_coupe_de_france                 Coupe de France
 soccer_france_ligue_one                       Ligue 1 - France
 soccer_france_ligue_two                       Ligue 2 - France
 soccer_germany_bundesliga                     Bundesliga - Germany
 soccer_germany_bundesliga2                    Bundesliga 2 - Germany
 soccer_germany_dfb_pokal                      DFB-Pokal
 soccer_germany_liga3                          3. Liga - Germany
+soccer_greece_super_league                    Super League - Greece
 soccer_italy_serie_a                          Serie A - Italy
 soccer_italy_serie_b                          Serie B - Italy
 soccer_mexico_ligamx                          Liga MX

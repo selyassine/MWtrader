@@ -40,14 +40,6 @@
     "has_outrights": false
   },
   {
-    "key": "soccer_efl_champ",
-    "group": "Soccer",
-    "title": "Championship",
-    "description": "EFL Championship",
-    "active": true,
-    "has_outrights": false
-  },
-  {
     "key": "soccer_england_efl_cup",
     "group": "Soccer",
     "title": "EFL Cup",
@@ -84,6 +76,14 @@
     "group": "Soccer",
     "title": "FA Cup",
     "description": "Football Association Challenge Cup",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_france_coupe_de_france",
+    "group": "Soccer",
+    "title": "Coupe de France",
+    "description": "French Soccer",
     "active": true,
     "has_outrights": false
   },
@@ -132,6 +132,14 @@
     "group": "Soccer",
     "title": "3. Liga - Germany",
     "description": "German Soccer",
+    "active": true,
+    "has_outrights": false
+  },
+  {
+    "key": "soccer_greece_super_league",
+    "group": "Soccer",
+    "title": "Super League - Greece",
+    "description": "Greek Soccer",
     "active": true,
     "has_outrights": false
   },

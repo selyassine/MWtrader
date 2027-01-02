@@ -3823,3 +3823,105 @@ captured_at,sport,event_id,commence_time,home,away,pin_h,pin_d,pin_a,soft_h,soft
 2027-01-02T14:49:51Z,soccer_spain_segunda_division,e533f7cb8f1a5a05b7d11bc40c92a521,2027-01-04T20:00:00Z,CD Eldense,AD Ceuta FC,1.67,3.96,4.98,1.72,3.9,5.0,onexbet,onexbet,coolbet,6
 2027-01-02T14:49:51Z,soccer_spain_segunda_division,282e2b25be1fb1d8f82b6c3e8793c34c,2027-01-08T19:30:00Z,Sabadell FC,Real Valladolid CF,,,,2.29,3.21,3.42,onexbet,onexbet,onexbet,2
 2027-01-02T14:49:51Z,soccer_spain_segunda_division,f4613efadcb6af7ac4577fa243e95be7,2027-01-09T13:00:00Z,Celta Fortuna,Granada CF,,,,3.11,3.58,2.27,onexbet,onexbet,onexbet,2
+2027-01-02T16:16:21Z,soccer_england_league2,b177e05c48833c136e845f4aa1fb115c,2027-01-02T15:00:00Z,Northampton Town,Bristol Rovers,3.59,1.87,3.83,3.4,1.91,3.8,coolbet,sport888,coolbet,5
+2027-01-02T16:16:21Z,soccer_england_league2,39c1a250d86349b3724f0c6c111d5219,2027-01-02T15:00:00Z,Gillingham,Exeter City,3.0,2.0,4.19,2.88,2.0,4.1,coolbet,coolbet,betsson,5
+2027-01-02T16:16:21Z,soccer_england_league2,2ec5413865bf2d34e87dc4635793276d,2027-01-09T15:00:00Z,Bristol Rovers,Rochdale,1.74,3.82,4.42,1.8,3.78,4.25,betsson,marathonbet,marathonbet,5
+2027-01-02T16:16:21Z,soccer_england_league2,6c962f171d3483ae889c4df03a62b37a,2027-01-09T15:00:00Z,Cheltenham Town,Gillingham,2.71,3.36,2.55,2.65,3.3,2.55,betsson,betsson,coolbet,5
+2027-01-02T16:16:21Z,soccer_england_league2,d744a2d8cc7fa494cf717b1d32291d10,2027-01-09T15:00:00Z,Fleetwood Town,Colchester United,1.7,3.71,4.81,1.66,3.85,5.0,onexbet,coolbet,coolbet,4
+2027-01-02T16:16:21Z,soccer_england_league2,4a70ac5b5dccb47496d01d17e7484587,2027-01-09T15:00:00Z,Tranmere Rovers,Swindon Town,1.88,3.84,3.69,1.84,3.85,4.1,onexbet,coolbet,betsson,5
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,43bc230437ade11938c5728369187b26,2027-01-02T15:15:00Z,Girona FC,Sabadell FC,2.72,2.12,4.52,2.6,2.21,4.33,coolbet,marathonbet,coolbet,4
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,d7939407193e41593b064847154bcb03,2027-01-02T17:30:00Z,Real Valladolid CF,Burgos CF,1.95,3.51,4.24,1.91,3.73,4.23,betonlineag,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,09a1643e0495950789e13e32525a42da,2027-01-02T20:00:00Z,Granada CF,Almería,2.64,3.28,2.89,2.62,3.28,2.82,onexbet,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,068144fa8f5b5ff0b6f9a9161eff6138,2027-01-03T13:00:00Z,Córdoba,Andorra CF,1.91,4.12,3.69,1.9,4.04,3.73,onexbet,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,f38172743d9576c86aac1eaddf12b33a,2027-01-03T15:15:00Z,Cádiz CF,Albacete,2.69,3.4,2.71,2.6,3.46,2.73,coolbet,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,396fde82619b2ccd6701ecd743db0f56,2027-01-03T17:30:00Z,Oviedo,CD Castellón,3.84,3.6,1.96,3.94,3.63,1.95,onexbet,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,7ebb150849e008144ee28a79f2e8e66c,2027-01-03T17:30:00Z,Las Palmas,Tenerife,2.18,3.31,3.49,2.17,3.4,3.65,coolbet,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,1f9691796f4742906419afbcef5d7694,2027-01-03T20:00:00Z,Mallorca,Sporting Gijón,1.79,3.74,4.43,1.81,3.75,4.58,betonlineag,onexbet,onexbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,4a6bc9ad102e03f507707d41686394b0,2027-01-04T18:00:00Z,Leganés,Celta Fortuna,1.75,3.86,4.53,1.78,3.92,4.5,onexbet,onexbet,coolbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,e533f7cb8f1a5a05b7d11bc40c92a521,2027-01-04T20:00:00Z,CD Eldense,AD Ceuta FC,1.67,3.96,4.98,1.72,3.9,5.0,onexbet,onexbet,coolbet,6
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,282e2b25be1fb1d8f82b6c3e8793c34c,2027-01-08T19:30:00Z,Sabadell FC,Real Valladolid CF,,,,2.29,3.21,3.42,onexbet,onexbet,onexbet,2
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,f4613efadcb6af7ac4577fa243e95be7,2027-01-09T13:00:00Z,Celta Fortuna,Granada CF,,,,3.11,3.58,2.27,onexbet,onexbet,onexbet,2
+2027-01-02T16:16:21Z,soccer_spain_segunda_division,4b8bf48f86902f91b0b888b62b93714c,2027-01-09T15:15:00Z,Albacete,Andorra CF,,,,2.26,3.58,3.12,onexbet,onexbet,onexbet,2
+2027-01-02T16:16:21Z,soccer_france_ligue_two,d8051bb907b9f11955ff821b81bfe3d8,2027-01-02T18:00:00Z,USL Dunkerque,Boulogne,2.84,3.31,2.62,2.78,3.3,2.54,betonlineag,onexbet,betonlineag,6
+2027-01-02T16:16:21Z,soccer_france_ligue_two,9027e1f325e60469973013606934fe95,2027-01-02T18:00:00Z,Clermont,Pau FC,2.96,3.2,2.6,2.9,3.25,2.56,coolbet,coolbet,betonlineag,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,dfb7f9c3ba3d6e3293e6efd9f2b99f39,2027-01-02T18:00:00Z,Dijon,Nantes,2.73,3.32,2.71,2.7,3.3,2.66,coolbet,coolbet,betonlineag,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,4bd66ae5f4eab058b126a6429c2a429f,2027-01-02T18:00:00Z,Grenoble,Sochaux,2.7,3.05,2.97,2.68,3.15,2.94,betonlineag,coolbet,onexbet,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,24b0001e0f61d0669a43906bf86fe4ee,2027-01-02T18:00:00Z,Montpellier,Guingamp,1.97,3.67,3.88,1.95,3.75,3.85,betonlineag,coolbet,coolbet,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,7d56b8bc009bdf006441f03ecab8da12,2027-01-02T18:00:00Z,Rodez AF,Red Star,2.63,3.44,2.74,2.6,3.5,2.7,onexbet,coolbet,coolbet,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,476ca2cc027a0fbe34604c10fa391bc3,2027-01-04T19:45:00Z,Annecy FC,Saint Etienne,4.71,4.0,1.68,4.75,4.05,1.68,coolbet,onexbet,coolbet,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,4ecf9cd25fda1f3af450183680c86c44,2027-01-04T19:45:00Z,Metz,Nancy,3.08,3.5,2.26,3.1,3.5,2.25,coolbet,coolbet,coolbet,7
+2027-01-02T16:16:21Z,soccer_france_ligue_two,d5ed9d3ea6387de70f06be8c6c78f8d0,2027-01-04T19:45:00Z,Stade de Reims,Stade Lavallois,1.76,4.01,4.19,1.75,4.0,4.4,coolbet,coolbet,coolbet,7
+2027-01-02T16:16:21Z,soccer_england_league1,0276df663d26b2c7adf88cba58ec14d6,2027-01-02T15:00:00Z,Plymouth Argyle,Luton,1.58,3.4,7.29,1.57,3.32,7.5,sport888,marathonbet,coolbet,5
+2027-01-02T16:16:21Z,soccer_england_league1,c08b9c7c02b0505d0dfdbd15dbec618f,2027-01-02T15:01:00Z,Stockport County FC,Burton Albion,,,,1.11,7.3,30.0,sport888,marathonbet,coolbet,4
+2027-01-02T16:16:21Z,soccer_england_league1,e7b673a70639cfaacde8e99eb0dd17eb,2027-01-02T15:01:00Z,Cambridge United,Mansfield Town,1.34,4.14,13.12,1.33,4.05,13.0,sport888,marathonbet,coolbet,5
+2027-01-02T16:16:21Z,soccer_england_league1,49f76162dee5a0821df9f043863ac14c,2027-01-09T12:30:00Z,Stevenage,Cambridge United,2.87,3.05,2.66,2.72,3.04,2.65,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_england_league1,04be8f13bfb62e4ae351d716b9964687,2027-01-09T12:30:00Z,Oxford United,Wimbledon,1.4,4.98,6.93,1.4,4.8,7.3,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_england_league1,1cbe59956fe4554703e4ed0bf1787c6c,2027-01-09T15:00:00Z,Huddersfield Town,Barnsley,1.37,5.33,7.1,1.36,5.0,7.5,onexbet,onexbet,marathonbet,4
+2027-01-02T16:16:21Z,soccer_england_league1,86da3bc1fe5256b45a7b4e76fd7437cb,2027-01-09T15:00:00Z,Doncaster Rovers,Wycombe Wanderers,2.91,3.51,2.36,2.8,3.45,2.42,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_england_league1,b1ac22909118c1b3576961c6cf988d8d,2027-01-09T15:00:00Z,Notts County,Leyton Orient,,,,2.04,3.3,3.35,onexbet,onexbet,onexbet,1
+2027-01-02T16:16:21Z,soccer_england_league1,57e19f0660b49b6099c9ba2fa6cb7bf3,2027-01-09T15:00:00Z,Luton,Sheffield Wednesday,,,,1.62,4.0,4.43,onexbet,onexbet,onexbet,1
+2027-01-02T16:16:21Z,soccer_england_league1,c0124af121a7fe0b77e91f5f6d7fcffe,2027-01-09T15:00:00Z,Mansfield Town,Plymouth Argyle,2.05,3.68,3.27,2.04,3.7,3.21,onexbet,onexbet,onexbet,2
+2027-01-02T16:16:21Z,soccer_england_league1,5586678fc65724e7cea79a915aea3831,2027-01-09T15:00:00Z,Peterborough United,Wigan Athletic,,,,2.03,3.55,3.19,onexbet,onexbet,onexbet,1
+2027-01-02T16:16:21Z,soccer_greece_super_league,712016d003917e23e42ea0f93814053a,2027-01-09T15:00:00Z,Levadiakos,OFI Crete,,,,2.45,3.25,3.14,betsson,coolbet,onexbet,3
+2027-01-02T16:16:21Z,soccer_greece_super_league,fa3996f4e63521a77c3e51b7928603ac,2027-01-09T17:00:00Z,AEK Athens,Atromitos Athens,,,,1.19,6.6,14.0,betsson,betsson,onexbet,2
+2027-01-02T16:16:21Z,soccer_greece_super_league,31214e67d634ea6ed1488205ed29ec34,2027-01-09T17:30:00Z,Kalamata FC,Olympiakos Piraeus,,,,10.5,5.6,1.26,onexbet,betsson,betsson,2
+2027-01-02T16:16:21Z,soccer_greece_super_league,080aad62db096f54045c1fa584526ea5,2027-01-09T18:00:00Z,Iraklis FC,Volos FC,,,,1.91,3.42,4.2,onexbet,onexbet,betsson,2
+2027-01-02T16:16:21Z,soccer_italy_serie_b,a9e90cf31a1e6139291c033b0686fb28,2027-01-09T14:00:00Z,Südtirol,Benevento,2.81,3.41,2.52,2.78,3.18,2.49,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,de50e554408605c90cae0a07b4154440,2027-01-09T14:00:00Z,Mantova,Carrarese,2.0,3.47,3.83,1.92,3.6,3.72,betsson,onexbet,marathonbet,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,4bf7f3713ac43ba64f4d0a4a0bb29956,2027-01-09T14:00:00Z,Cesena FC,Modena,3.7,3.11,2.19,3.48,3.24,2.11,onexbet,onexbet,onexbet,3
+2027-01-02T16:16:21Z,soccer_italy_serie_b,f08a25ed91b7f317621b2ba071f6f84c,2027-01-09T14:00:00Z,Padova,Cremonese,3.84,3.02,2.19,3.65,3.1,2.12,onexbet,betsson,onexbet,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,abca18444a5f2570e6f58171496ebb68,2027-01-09T14:00:00Z,Juve Stabia,Sampdoria,3.1,3.26,2.4,2.96,3.22,2.37,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,95a35484ec57f312b20720b1b8756609,2027-01-09T14:00:00Z,Vicenza,Virtus Entella,2.72,3.18,2.74,2.75,3.1,2.58,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,bf7b5619835723330c00eacfa85a65a8,2027-01-09T16:15:00Z,Palermo,Empoli,1.33,5.57,8.21,1.32,5.5,8.2,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,942df83f1c1f35ce22d7e5fd2a4feb4a,2027-01-09T18:30:00Z,Arezzo,Hellas Verona,4.49,3.45,1.86,4.3,3.54,1.82,betsson,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_italy_serie_b,fd0f46fec99de9c205f285a935508c0e,2027-01-10T14:00:00Z,Ascoli,US Catanzaro 1929,,,,1.87,3.4,4.15,onexbet,onexbet,marathonbet,3
+2027-01-02T16:16:21Z,soccer_italy_serie_b,fc77467241df9b7669ea8dd7a40660bf,2027-01-10T16:15:00Z,Pisa,Avellino,1.93,3.76,3.8,1.87,3.68,3.8,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,cc1154ac01edfbffdbbf2122551a7051,2027-01-15T17:30:00Z,Arminia Bielefeld,Hannover 96,2.17,3.65,3.21,2.19,3.42,3.25,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,03bfaa4129b9b57810eceb596c1e0cdc,2027-01-15T17:30:00Z,Greuther Fürth,Karlsruher SC,2.1,3.83,3.24,2.05,3.7,3.28,betsson,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,eb548b3dc22c9d8cf8de0545d593d93f,2027-01-16T12:00:00Z,1. FC Magdeburg,1. FC Heidenheim,1.97,4.03,3.43,1.9,3.9,3.48,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,0582556f078fa862372193ba966d8bae,2027-01-16T12:00:00Z,Eintracht Braunschweig,FC St. Pauli,3.03,3.56,2.3,3.0,3.5,2.23,betsson,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,68e9711811b27ef2b9f2e0052da677da,2027-01-16T12:00:00Z,Holstein Kiel,VfL Bochum,2.36,3.73,2.83,2.35,3.5,2.79,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,64ae478a5a323c34b1f57d0011b9c764,2027-01-16T19:30:00Z,Hertha Berlin,1. FC Nürnberg,1.53,4.92,5.17,1.51,4.65,5.3,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,ae8ce8de649705be637b58a303bfb1ea,2027-01-17T12:30:00Z,1. FC Kaiserslautern,FC Energie Cottbus,1.58,4.7,4.95,1.56,4.35,5.1,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_germany_bundesliga2,1d5aba3973e51df4a013cea1f8ecd5e7,2027-01-17T12:30:00Z,VfL Osnabrück,SV Darmstadt 98,2.16,3.69,3.2,2.18,3.5,3.1,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_portugal_primeira_liga,d66b00c3bac71ea081458cfe0c9213c8,2027-01-02T20:30:00Z,Sporting Lisbon,Santa Clara,1.35,5.54,8.96,1.36,5.4,8.6,betonlineag,betonlineag,betonlineag,6
+2027-01-02T16:16:21Z,soccer_portugal_primeira_liga,14aa97859c7975865ba92d0bcedc91c3,2027-01-03T15:30:00Z,Moreirense FC,Académico de Viseu,2.67,3.22,2.85,2.64,3.2,2.81,betonlineag,betonlineag,marathonbet,6
+2027-01-02T16:16:21Z,soccer_portugal_primeira_liga,848908992ab1814b4f18ee9c32d9d3e0,2027-01-03T20:30:00Z,Vitória SC,Rio Ave FC,1.54,4.32,5.84,1.55,4.3,5.65,coolbet,coolbet,marathonbet,6
+2027-01-02T16:16:21Z,soccer_portugal_primeira_liga,1e5a48df19c412bcd327bda5d6309054,2027-01-04T20:15:00Z,Estoril,CS Maritimo,2.15,3.62,3.26,2.15,3.5,3.3,marathonbet,coolbet,coolbet,5
+2027-01-02T16:16:21Z,soccer_turkey_super_league,79103625ecdd7c2a225751e33a4d0ab7,2027-01-15T17:00:00Z,Gazişehir Gaziantep,Galatasaray,6.03,4.9,1.46,6.41,4.89,1.49,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_turkey_super_league,b7a5915c9f427d5ecdeea66b63c7dd23,2027-01-16T13:00:00Z,Çorum FK,Torku Konyaspor,2.32,3.32,3.17,2.34,3.31,3.31,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_turkey_super_league,9868537dde05d74d26e9b9d3cfdd4741,2027-01-16T16:00:00Z,Fenerbahce,Amed SK,1.39,5.34,6.85,1.42,5.25,7.33,onexbet,betsson,onexbet,4
+2027-01-02T16:16:21Z,soccer_turkey_super_league,df488daafa64b4e73214a252159f89b5,2027-01-17T10:30:00Z,Çaykur Rizespor,Genclerbirligi SK,1.67,4.12,4.79,1.68,4.28,4.96,onexbet,onexbet,onexbet,5
+2027-01-02T16:16:21Z,soccer_turkey_super_league,e8456759e9712a990d1fa20da75aa1bb,2027-01-17T10:30:00Z,Kocaelispor,Kasimpasa SK,2.04,3.51,3.64,,,,,,,1
+2027-01-02T16:16:21Z,soccer_turkey_super_league,af84bb9be017a34ff17a7ead32040059,2027-01-17T13:00:00Z,Alanyaspor,Basaksehir,3.17,3.75,2.15,,,,,,,1
+2027-01-02T16:16:21Z,soccer_turkey_super_league,5540ced78986d08772e8959a9d2b2f8a,2027-01-17T13:00:00Z,Erzurum BB,Trabzonspor,4.48,4.01,1.73,4.63,4.04,1.76,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_turkey_super_league,66eedd5245ee47bc08e6d12d9e4b16f7,2027-01-17T13:00:00Z,Eyüpspor,Samsunspor,5.49,4.09,1.6,5.68,4.22,1.62,onexbet,onexbet,onexbet,5
+2027-01-02T16:16:21Z,soccer_turkey_super_league,05b7b5bc0ea31a6a32e90701be6543f1,2027-01-17T16:00:00Z,Goztepe,Besiktas JK,3.94,3.77,1.88,3.98,3.9,1.91,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,929c6b00356eece2f34bda0507b973e0,2027-01-15T19:45:00Z,SK Beveren,Club Brugge,4.93,5.27,1.51,5.34,5.18,1.5,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,39a0a1b62650fd195f776442cd363ce6,2027-01-16T15:00:00Z,Lommel SK,Anderlecht,5.95,4.77,1.48,5.85,4.78,1.5,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,cbb553bf6c9459b86dae510d6906ce23,2027-01-16T17:15:00Z,Union Saint-Gilloise,RAAL La Louvière,1.18,7.48,13.26,1.17,7.75,15.5,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,8cd57411334d350aba7a43b068915c25,2027-01-16T19:45:00Z,Westerlo,KV Kortrijk,1.8,4.01,4.06,1.77,4.15,4.2,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,6ae1fe3ae06c818a639f5850bcf965bd,2027-01-16T19:45:00Z,Royal Antwerp,KV Mechelen,2.12,3.53,3.42,2.12,3.55,3.38,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,2a5af663180ade3974da3934b290bc76,2027-01-17T12:30:00Z,Sint Truiden,Standard Liege,1.62,4.48,4.7,1.67,4.36,4.85,onexbet,onexbet,betsson,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,40f6f4fc4e3f9cdb3585d5d44a87f71a,2027-01-17T15:00:00Z,Cercle Brugge KSV,Genk,3.56,3.81,1.98,3.55,3.81,2.02,betsson,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,4b3dd543688acf6c8c682664946806e4,2027-01-17T17:30:00Z,Charleroi,Gent,2.13,3.61,3.32,2.15,3.59,3.33,betsson,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_belgium_first_div,f9f2f2d7eb8e1380feb160281ae7e540,2027-01-17T18:15:00Z,SV Zulte-Waregem,Leuven,1.99,3.94,3.43,2.03,3.81,3.4,onexbet,onexbet,onexbet,4
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,1aa581ca03af7a30fa73504447fb9fb6,2027-01-08T19:00:00Z,FC Twente Enschede,Fortuna Sittard,1.18,7.96,12.6,1.19,7.7,15.0,onexbet,onexbet,sport888,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,587180e8af378dd97f6826a393c40b8a,2027-01-09T15:30:00Z,Sparta Rotterdam,Excelsior,2.21,3.63,3.13,2.2,3.75,3.23,sport888,sport888,onexbet,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,564803041b9421cb58f3d71ff7a4e16b,2027-01-09T17:45:00Z,FC Zwolle,FC Utrecht,2.96,3.47,2.38,2.97,3.52,2.37,onexbet,onexbet,onexbet,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,8ea5734f3dec20d72dd9828cc04b1ec9,2027-01-09T19:00:00Z,Willem II,Ajax,8.57,6.48,1.28,9.6,6.51,1.27,onexbet,onexbet,onexbet,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,44d38a4c0952cd6b5874363e682ecf59,2027-01-09T20:00:00Z,AZ Alkmaar,Heerenveen,1.85,4.05,3.8,1.85,4.17,3.83,onexbet,onexbet,onexbet,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,8eff73bb491557dd3054b454c08c22c5,2027-01-10T11:15:00Z,NEC Nijmegen,SC Cambuur,1.67,4.68,4.18,1.66,4.54,5.0,onexbet,onexbet,sport888,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,1ae7f8772532b5bc043faa4936effa13,2027-01-10T13:30:00Z,ADO Den Haag,SC Telstar,2.02,3.72,3.52,2.03,3.79,3.6,onexbet,onexbet,sport888,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,6adc76b08b4e0aa5a50e488a8501c46c,2027-01-10T13:30:00Z,Feyenoord,PSV Eindhoven,2.78,4.07,2.26,2.74,4.0,2.38,betsson,sport888,onexbet,5
+2027-01-02T16:16:21Z,soccer_netherlands_eredivisie,e4e1f40759f872fb48683ba5d0d09526,2027-01-10T15:45:00Z,Groningen,Go Ahead Eagles,1.72,4.48,4.03,1.8,4.33,4.09,sport888,onexbet,betsson,5
+2027-01-02T16:16:21Z,soccer_spl,04357cc76f851e944bfa1720de056416,2027-01-02T15:00:00Z,Hearts,Kilmarnock,,,,1.1,8.5,41.0,coolbet,marathonbet,sport888,4
+2027-01-02T16:16:21Z,soccer_spl,364d933f1c9e2466d2fc6648e839b5ac,2027-01-02T15:01:00Z,Falkirk F.C.,Hibernian,8.77,3.67,1.49,9.4,3.74,1.5,marathonbet,marathonbet,coolbet,5
+2027-01-02T16:16:21Z,soccer_spl,2b46d2f6fe50020298c21de9a828c4d5,2027-01-02T15:01:00Z,Motherwell,St Johnstone,1.35,4.15,13.56,1.33,4.3,14.0,sport888,marathonbet,coolbet,5
+2027-01-02T16:16:21Z,soccer_spl,9c02cfb2ee8b4e935da3fabc7c1d733e,2027-01-03T12:00:00Z,Rangers,Celtic,1.8,3.8,4.53,1.8,4.0,4.3,betsson,coolbet,betonlineag,7
+2027-01-02T16:16:21Z,soccer_spl,12a3d1d3c6e7979fdd71b9e92c666ca3,2027-01-03T14:30:00Z,St Mirren,Aberdeen,2.43,3.56,2.91,2.42,3.5,2.88,marathonbet,coolbet,betonlineag,7
+2027-01-02T16:16:21Z,soccer_spl,ff5dc4951a6da1701748f2d99b0f6a77,2027-01-09T15:00:00Z,Aberdeen,Hearts,,,,,,,,,,0
+2027-01-02T16:16:21Z,soccer_spl,e9cbb88e0055d8b3a46bb4429fcffef9,2027-01-09T15:00:00Z,Celtic,Dundee FC,,,,,,,,,,0
+2027-01-02T16:16:21Z,soccer_spl,48624b0fd624e66faabcaca986fa4757,2027-01-09T15:00:00Z,St Johnstone,Falkirk F.C.,2.24,3.39,3.15,2.3,3.44,3.2,onexbet,marathonbet,onexbet,3
+2027-01-02T16:16:21Z,soccer_spl,5af154300b34271ff6b8d117f722809e,2027-01-09T15:00:00Z,Hibernian,Motherwell,2.05,3.23,3.8,2.2,3.36,3.68,onexbet,marathonbet,marathonbet,3
+2027-01-02T16:16:21Z,soccer_spl,1f53d73f02848f0eb4ab0551443a285d,2027-01-09T15:00:00Z,Kilmarnock,St Mirren,,,,,,,,,,0
